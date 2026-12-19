@@ -1,0 +1,517 @@
+// GrowSense - skema basis data (PostgreSQL 15+) - dibuat dari rancangan ERD logis
+// Atribut turunan (/tidakTerbaru, /perluTinjauan, /durasi) tidak disimpan.
+// Tabel bertanda [tahap lanjut] mengikuti FR-18, FR-19, FR-20 (Could/Should) dan boleh ditunda.
+// Divalidasi dengan validator skema Prisma 6.19. Pada Prisma 7, pindahkan `url` datasource ke prisma.config.ts.
+
+generator client {
+  provider   = "prisma-client-js"
+  engineType = "client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum PeranPengguna {
+  OWNER
+  VIEWER
+  @@map("peran_pengguna")
+}
+
+enum ModeOperasi {
+  MANUAL
+  SETENGAH_AI
+  PENUH_AI
+  @@map("mode_operasi")
+}
+
+enum StatusKoneksi {
+  ONLINE
+  OFFLINE
+  @@map("status_koneksi")
+}
+
+enum JenisSensor {
+  PH
+  TDS_EC
+  SUHU_AIR
+  LEVEL_AIR
+  SUHU_UDARA
+  KELEMBAPAN
+  CAHAYA
+  @@map("jenis_sensor")
+}
+
+enum StatusSensor {
+  NORMAL
+  ERROR
+  @@map("status_sensor")
+}
+
+enum JenisAktuator {
+  POMPA_SIRKULASI
+  POMPA_DOSING
+  GROW_LIGHT
+  @@map("jenis_aktuator")
+}
+
+enum StatusAktuator {
+  NYALA
+  MATI
+  @@map("status_aktuator")
+}
+
+enum JenisPerintah {
+  NYALAKAN
+  MATIKAN
+  DOSING_SEKALI
+  @@map("jenis_perintah")
+}
+
+enum SumberPerintah {
+  PEMILIK
+  DECISION_LAYER
+  @@map("sumber_perintah")
+}
+
+enum HasilPerintah {
+  BERHASIL
+  GAGAL
+  DITOLAK
+  @@map("hasil_perintah")
+}
+
+enum StatusKeputusan {
+  PATOLOGI
+  DEFISIENSI_NPK
+  DEFISIENSI_TIDAK_TERKONFIRMASI
+  SEHAT
+  @@map("status_keputusan")
+}
+
+enum StatusDosing {
+  MENUNGGU_PERSETUJUAN
+  DIEKSEKUSI
+  DIBATALKAN
+  GAGAL
+  @@map("status_dosing")
+}
+
+enum StatusKunci {
+  TERKUNCI
+  TERBUKA
+  @@map("status_kunci")
+}
+
+enum TingkatNotifikasi {
+  INFO
+  PERINGATAN
+  KRITIS
+  @@map("tingkat_notifikasi")
+}
+
+enum SumberDaya {
+  LISTRIK_UTAMA
+  PANEL_SURYA
+  BATERAI
+  @@map("sumber_daya")
+}
+
+enum KategoriKelas {
+  PENYAKIT_HAMA
+  DEFISIENSI
+  SEHAT
+  @@map("kategori_kelas")
+}
+
+model InstalasiNft {
+  id                         String                 @id @default(uuid()) @db.Uuid
+  namaInstalasi              String                 @db.VarChar(100) @map("nama_instalasi")
+  modeOperasi                ModeOperasi            @default(MANUAL) @map("mode_operasi")
+  jenisTanamanId             String?                @db.Uuid @map("jenis_tanaman_id")
+  tanggalTanam               DateTime?              @db.Date @map("tanggal_tanam")
+  jenisTanaman               JenisTanaman?          @relation("instalasi_nft_jenis_tanaman_id", fields: [jenisTanamanId], references: [id])
+  penggunaList               Pengguna[]             @relation("pengguna_instalasi_id")
+  perangkatKontrolList       PerangkatKontrol[]     @relation("perangkat_kontrol_instalasi_id")
+  gambarDaunList             GambarDaun[]           @relation("gambar_daun_instalasi_id")
+  setpointList               Setpoint[]             @relation("setpoint_instalasi_id")
+  keputusanTanamanList       KeputusanTanaman[]     @relation("keputusan_tanaman_instalasi_id")
+  penguncianDosingList       PenguncianDosing[]     @relation("penguncian_dosing_instalasi_id")
+  statusDayaList             StatusDaya[]           @relation("status_daya_instalasi_id")
+  kejadianPemadamanList      KejadianPemadaman[]    @relation("kejadian_pemadaman_instalasi_id")
+  persetujuanBerbagiList     PersetujuanBerbagi[]   @relation("persetujuan_berbagi_instalasi_id")
+
+  @@map("instalasi_nft")
+}
+
+model JenisTanaman {
+  id                         String                 @id @default(uuid()) @db.Uuid
+  nama                       String                 @unique @db.VarChar(80)
+  instalasiNftList           InstalasiNft[]         @relation("instalasi_nft_jenis_tanaman_id")
+  setpointList               Setpoint[]             @relation("setpoint_jenis_tanaman_id")
+  referensiFaseList          ReferensiFase[]        @relation("referensi_fase_jenis_tanaman_id")
+
+  @@map("jenis_tanaman")
+}
+
+model Pengguna {
+  id                         String                 @id @default(uuid()) @db.Uuid
+  instalasiId                String                 @db.Uuid @map("instalasi_id")
+  nama                       String                 @db.VarChar(100)
+  email                      String                 @unique @db.VarChar(255)
+  passwordHash               String                 @db.VarChar(255) @map("password_hash")
+  peran                      PeranPengguna
+  dibuatPada                 DateTime               @default(now()) @db.Timestamptz(6) @map("dibuat_pada")
+  instalasi                  InstalasiNft           @relation("pengguna_instalasi_id", fields: [instalasiId], references: [id])
+  sesiLoginList              SesiLogin[]            @relation("sesi_login_pengguna_id")
+  percobaanLoginList         PercobaanLogin[]       @relation("percobaan_login_pengguna_id")
+  tokenPushList              TokenPush[]            @relation("token_push_pengguna_id")
+  kalibrasiPompaList         KalibrasiPompa[]       @relation("kalibrasi_pompa_dicatat_oleh_id")
+  perintahAktuatorList       PerintahAktuator[]     @relation("perintah_aktuator_pengguna_id")
+  setpointList               Setpoint[]             @relation("setpoint_diubah_oleh_id")
+  dosingList                 Dosing[]               @relation("dosing_disetujui_oleh_id")
+  penguncianDosingList       PenguncianDosing[]     @relation("penguncian_dosing_dikonfirmasi_oleh_id")
+  notifikasiList             Notifikasi[]           @relation("notifikasi_pengguna_id")
+  koreksiLabelList           KoreksiLabel[]         @relation("koreksi_label_dikoreksi_oleh_id")
+  persetujuanBerbagiList     PersetujuanBerbagi[]   @relation("persetujuan_berbagi_disetujui_oleh_id")
+
+  @@map("pengguna")
+}
+
+model SesiLogin {
+  id                         String                 @id @default(uuid()) @db.Uuid
+  penggunaId                 String                 @db.Uuid @map("pengguna_id")
+  tokenHash                  String                 @db.VarChar(255) @map("token_hash")
+  dibuatPada                 DateTime               @default(now()) @db.Timestamptz(6) @map("dibuat_pada")
+  kedaluwarsaPada            DateTime               @db.Timestamptz(6) @map("kedaluwarsa_pada")
+  pengguna                   Pengguna               @relation("sesi_login_pengguna_id", fields: [penggunaId], references: [id])
+
+  @@index([penggunaId, kedaluwarsaPada])
+  @@map("sesi_login")
+}
+
+model PercobaanLogin {
+  id                         BigInt                 @id @default(autoincrement())
+  penggunaId                 String?                @db.Uuid @map("pengguna_id")
+  emailDicoba                String                 @db.VarChar(255) @map("email_dicoba")
+  berhasil                   Boolean
+  waktuPercobaan             DateTime               @default(now()) @db.Timestamptz(6) @map("waktu_percobaan")
+  pengguna                   Pengguna?              @relation("percobaan_login_pengguna_id", fields: [penggunaId], references: [id])
+
+  @@index([emailDicoba, waktuPercobaan])
+  @@map("percobaan_login")
+}
+
+model TokenPush {
+  id                         String                 @id @default(uuid()) @db.Uuid
+  penggunaId                 String                 @db.Uuid @map("pengguna_id")
+  token                      String                 @unique
+  platform                   String                 @db.VarChar(20)
+  aktif                      Boolean                @default(true)
+  dibuatPada                 DateTime               @default(now()) @db.Timestamptz(6) @map("dibuat_pada")
+  pengguna                   Pengguna               @relation("token_push_pengguna_id", fields: [penggunaId], references: [id])
+
+  @@map("token_push")
+}
+
+model PerangkatKontrol {
+  id                         String                 @id @default(uuid()) @db.Uuid
+  instalasiId                String                 @db.Uuid @map("instalasi_id")
+  idPerangkat                String                 @unique @db.VarChar(64) @map("id_perangkat")
+  statusKoneksi              StatusKoneksi          @default(OFFLINE) @map("status_koneksi")
+  waktuTerakhirTerhubung     DateTime?              @db.Timestamptz(6) @map("waktu_terakhir_terhubung")
+  instalasi                  InstalasiNft           @relation("perangkat_kontrol_instalasi_id", fields: [instalasiId], references: [id])
+  sensorList                 Sensor[]               @relation("sensor_perangkat_id")
+  aktuatorList               Aktuator[]             @relation("aktuator_perangkat_id")
+
+  @@map("perangkat_kontrol")
+}
+
+model Sensor {
+  id                         String                 @id @default(uuid()) @db.Uuid
+  perangkatId                String                 @db.Uuid @map("perangkat_id")
+  jenisSensor                JenisSensor            @map("jenis_sensor")
+  satuan                     String                 @db.VarChar(20)
+  intervalBacaDetik          Int                    @map("interval_baca_detik")
+  statusSensor               StatusSensor           @default(NORMAL) @map("status_sensor")
+  perangkat                  PerangkatKontrol       @relation("sensor_perangkat_id", fields: [perangkatId], references: [id])
+  pembacaanSensorList        PembacaanSensor[]      @relation("pembacaan_sensor_sensor_id")
+  pembacaanSensorJamList     PembacaanSensorJam[]   @relation("pembacaan_sensor_jam_sensor_id")
+
+  @@map("sensor")
+}
+
+model PembacaanSensor {
+  id                         BigInt                 @id @default(autoincrement())
+  sensorId                   String                 @db.Uuid @map("sensor_id")
+  nilai                      Float                  @db.DoublePrecision
+  waktuBaca                  DateTime               @db.Timestamptz(6) @map("waktu_baca")
+  sensor                     Sensor                 @relation("pembacaan_sensor_sensor_id", fields: [sensorId], references: [id])
+  keputusanTanaman_pembacaanPhList KeputusanTanaman[]     @relation("keputusan_tanaman_pembacaan_ph_id")
+  keputusanTanaman_pembacaanEcList KeputusanTanaman[]     @relation("keputusan_tanaman_pembacaan_ec_id")
+  keputusanTanaman_pembacaanLevelList KeputusanTanaman[]     @relation("keputusan_tanaman_pembacaan_level_id")
+
+  @@index([sensorId, waktuBaca(sort: Desc)])
+  @@map("pembacaan_sensor")
+}
+
+model PembacaanSensorJam {
+  id                         BigInt                 @id @default(autoincrement())
+  sensorId                   String                 @db.Uuid @map("sensor_id")
+  jamMulai                   DateTime               @db.Timestamptz(6) @map("jam_mulai")
+  nilaiMin                   Float                  @db.DoublePrecision @map("nilai_min")
+  nilaiMaks                  Float                  @db.DoublePrecision @map("nilai_maks")
+  nilaiRata                  Float                  @db.DoublePrecision @map("nilai_rata")
+  jumlahSampel               Int                    @map("jumlah_sampel")
+  sensor                     Sensor                 @relation("pembacaan_sensor_jam_sensor_id", fields: [sensorId], references: [id])
+
+  @@unique([sensorId, jamMulai])
+  @@map("pembacaan_sensor_jam")
+}
+
+model Aktuator {
+  id                         String                 @id @default(uuid()) @db.Uuid
+  perangkatId                String                 @db.Uuid @map("perangkat_id")
+  jenisAktuator              JenisAktuator          @map("jenis_aktuator")
+  statusAktuator             StatusAktuator         @default(MATI) @map("status_aktuator")
+  perangkat                  PerangkatKontrol       @relation("aktuator_perangkat_id", fields: [perangkatId], references: [id])
+  kalibrasiPompaList         KalibrasiPompa[]       @relation("kalibrasi_pompa_aktuator_id")
+  perintahAktuatorList       PerintahAktuator[]     @relation("perintah_aktuator_aktuator_id")
+
+  @@map("aktuator")
+}
+
+model KalibrasiPompa {
+  id                         String                 @id @default(uuid()) @db.Uuid
+  aktuatorId                 String                 @db.Uuid @map("aktuator_id")
+  dicatatOlehId              String?                @db.Uuid @map("dicatat_oleh_id")
+  waktuKalibrasi             DateTime               @db.Timestamptz(6) @map("waktu_kalibrasi")
+  lajuAlirMlPerDetik         Float                  @db.DoublePrecision @map("laju_alir_ml_per_detik")
+  batasDosisSiklusMl         Float                  @db.DoublePrecision @map("batas_dosis_siklus_ml")
+  batasDosisHarianMl         Float                  @db.DoublePrecision @map("batas_dosis_harian_ml")
+  aktuator                   Aktuator               @relation("kalibrasi_pompa_aktuator_id", fields: [aktuatorId], references: [id])
+  dicatatOleh                Pengguna?              @relation("kalibrasi_pompa_dicatat_oleh_id", fields: [dicatatOlehId], references: [id])
+
+  @@map("kalibrasi_pompa")
+}
+
+model PerintahAktuator {
+  id                         String                 @id @default(uuid()) @db.Uuid
+  aktuatorId                 String                 @db.Uuid @map("aktuator_id")
+  penggunaId                 String?                @db.Uuid @map("pengguna_id")
+  waktuPerintah              DateTime               @db.Timestamptz(6) @map("waktu_perintah")
+  jenisPerintah              JenisPerintah          @map("jenis_perintah")
+  sumberPerintah             SumberPerintah         @map("sumber_perintah")
+  hasilPerintah              HasilPerintah?         @map("hasil_perintah")
+  durasiDetik                Int?                   @map("durasi_detik")
+  waktuAck                   DateTime?              @db.Timestamptz(6) @map("waktu_ack")
+  aktuator                   Aktuator               @relation("perintah_aktuator_aktuator_id", fields: [aktuatorId], references: [id])
+  pengguna                   Pengguna?              @relation("perintah_aktuator_pengguna_id", fields: [penggunaId], references: [id])
+  dosing                     Dosing?                @relation("dosing_perintah_id")
+
+  @@map("perintah_aktuator")
+}
+
+model GambarDaun {
+  id                         String                 @id @default(uuid()) @db.Uuid
+  instalasiId                String                 @db.Uuid @map("instalasi_id")
+  waktuAmbil                 DateTime               @db.Timestamptz(6) @map("waktu_ambil")
+  idKamera                   String                 @db.VarChar(64) @map("id_kamera")
+  namaBerkas                 String                 @db.VarChar(255) @map("nama_berkas")
+  diarsipkanPada             DateTime?              @db.Timestamptz(6) @map("diarsipkan_pada")
+  instalasi                  InstalasiNft           @relation("gambar_daun_instalasi_id", fields: [instalasiId], references: [id])
+  hasilDeteksiList           HasilDeteksi[]         @relation("hasil_deteksi_gambar_id")
+  keputusanTanamanList       KeputusanTanaman[]     @relation("keputusan_tanaman_gambar_id")
+
+  @@index([instalasiId, waktuAmbil])
+  @@map("gambar_daun")
+}
+
+model KelasKondisi {
+  kode                       String                 @id @db.VarChar(40)
+  nama                       String                 @db.VarChar(100)
+  kategori                   KategoriKelas
+  hasilDeteksiList           HasilDeteksi[]         @relation("hasil_deteksi_kelas_kode")
+  koreksiLabelList           KoreksiLabel[]         @relation("koreksi_label_kelas_kode")
+
+  @@map("kelas_kondisi")
+}
+
+model HasilDeteksi {
+  id                         String                 @id @default(uuid()) @db.Uuid
+  gambarId                   String                 @db.Uuid @map("gambar_id")
+  kelasKode                  String                 @db.VarChar(40) @map("kelas_kode")
+  keyakinan                  Float                  @db.DoublePrecision
+  kotakX                     Float                  @db.DoublePrecision @map("kotak_x")
+  kotakY                     Float                  @db.DoublePrecision @map("kotak_y")
+  kotakLebar                 Float                  @db.DoublePrecision @map("kotak_lebar")
+  kotakTinggi                Float                  @db.DoublePrecision @map("kotak_tinggi")
+  gambar                     GambarDaun             @relation("hasil_deteksi_gambar_id", fields: [gambarId], references: [id])
+  kelas                      KelasKondisi           @relation("hasil_deteksi_kelas_kode", fields: [kelasKode], references: [kode])
+  koreksiLabelList           KoreksiLabel[]         @relation("koreksi_label_hasil_deteksi_id")
+
+  @@map("hasil_deteksi")
+}
+
+model Setpoint {
+  id                         String                 @id @default(uuid()) @db.Uuid
+  instalasiId                String                 @db.Uuid @map("instalasi_id")
+  jenisTanamanId             String                 @db.Uuid @map("jenis_tanaman_id")
+  diubahOlehId               String?                @db.Uuid @map("diubah_oleh_id")
+  fase                       String                 @db.VarChar(40)
+  phMin                      Float                  @db.DoublePrecision @map("ph_min")
+  phMaks                     Float                  @db.DoublePrecision @map("ph_maks")
+  ecMin                      Float                  @db.DoublePrecision @map("ec_min")
+  ecMaks                     Float                  @db.DoublePrecision @map("ec_maks")
+  waktuUbah                  DateTime               @default(now()) @db.Timestamptz(6) @map("waktu_ubah")
+  instalasi                  InstalasiNft           @relation("setpoint_instalasi_id", fields: [instalasiId], references: [id])
+  jenisTanaman               JenisTanaman           @relation("setpoint_jenis_tanaman_id", fields: [jenisTanamanId], references: [id])
+  diubahOleh                 Pengguna?              @relation("setpoint_diubah_oleh_id", fields: [diubahOlehId], references: [id])
+  keputusanTanamanList       KeputusanTanaman[]     @relation("keputusan_tanaman_setpoint_id")
+
+  @@index([instalasiId, jenisTanamanId, fase, waktuUbah(sort: Desc)])
+  @@map("setpoint")
+}
+
+model KeputusanTanaman {
+  id                         String                 @id @default(uuid()) @db.Uuid
+  instalasiId                String                 @db.Uuid @map("instalasi_id")
+  gambarId                   String?                @db.Uuid @map("gambar_id")
+  setpointId                 String                 @db.Uuid @map("setpoint_id")
+  pembacaanPhId              BigInt?                @map("pembacaan_ph_id")
+  pembacaanEcId              BigInt?                @map("pembacaan_ec_id")
+  pembacaanLevelId           BigInt?                @map("pembacaan_level_id")
+  statusKeputusan            StatusKeputusan        @map("status_keputusan")
+  waktuKeputusan             DateTime               @default(now()) @db.Timestamptz(6) @map("waktu_keputusan")
+  tindakan                   String
+  instalasi                  InstalasiNft           @relation("keputusan_tanaman_instalasi_id", fields: [instalasiId], references: [id])
+  gambar                     GambarDaun?            @relation("keputusan_tanaman_gambar_id", fields: [gambarId], references: [id])
+  setpoint                   Setpoint               @relation("keputusan_tanaman_setpoint_id", fields: [setpointId], references: [id])
+  pembacaanPh                PembacaanSensor?       @relation("keputusan_tanaman_pembacaan_ph_id", fields: [pembacaanPhId], references: [id])
+  pembacaanEc                PembacaanSensor?       @relation("keputusan_tanaman_pembacaan_ec_id", fields: [pembacaanEcId], references: [id])
+  pembacaanLevel             PembacaanSensor?       @relation("keputusan_tanaman_pembacaan_level_id", fields: [pembacaanLevelId], references: [id])
+  dosingList                 Dosing[]               @relation("dosing_keputusan_id")
+  penguncianDosing           PenguncianDosing?      @relation("penguncian_dosing_keputusan_id")
+
+  @@index([instalasiId, waktuKeputusan(sort: Desc)])
+  @@map("keputusan_tanaman")
+}
+
+model Dosing {
+  id                         String                 @id @default(uuid()) @db.Uuid
+  keputusanId                String?                @db.Uuid @map("keputusan_id")
+  perintahId                 String?                @unique @db.Uuid @map("perintah_id")
+  disetujuiOlehId            String?                @db.Uuid @map("disetujui_oleh_id")
+  waktuDosing                DateTime               @db.Timestamptz(6) @map("waktu_dosing")
+  dosisMl                    Float                  @db.DoublePrecision @map("dosis_ml")
+  statusDosing               StatusDosing           @map("status_dosing")
+  ecSebelum                  Float?                 @db.DoublePrecision @map("ec_sebelum")
+  ecSesudah                  Float?                 @db.DoublePrecision @map("ec_sesudah")
+  siklusKe                   Int                    @map("siklus_ke")
+  keputusan                  KeputusanTanaman?      @relation("dosing_keputusan_id", fields: [keputusanId], references: [id])
+  perintah                   PerintahAktuator?      @relation("dosing_perintah_id", fields: [perintahId], references: [id])
+  disetujuiOleh              Pengguna?              @relation("dosing_disetujui_oleh_id", fields: [disetujuiOlehId], references: [id])
+
+  @@map("dosing")
+}
+
+model PenguncianDosing {
+  id                         String                 @id @default(uuid()) @db.Uuid
+  instalasiId                String                 @db.Uuid @map("instalasi_id")
+  keputusanId                String                 @unique @db.Uuid @map("keputusan_id")
+  dikonfirmasiOlehId         String?                @db.Uuid @map("dikonfirmasi_oleh_id")
+  waktuKunci                 DateTime               @db.Timestamptz(6) @map("waktu_kunci")
+  alasanKunci                String                 @map("alasan_kunci")
+  waktuKonfirmasi            DateTime?              @db.Timestamptz(6) @map("waktu_konfirmasi")
+  statusKunci                StatusKunci            @default(TERKUNCI) @map("status_kunci")
+  instalasi                  InstalasiNft           @relation("penguncian_dosing_instalasi_id", fields: [instalasiId], references: [id])
+  keputusan                  KeputusanTanaman       @relation("penguncian_dosing_keputusan_id", fields: [keputusanId], references: [id])
+  dikonfirmasiOleh           Pengguna?              @relation("penguncian_dosing_dikonfirmasi_oleh_id", fields: [dikonfirmasiOlehId], references: [id])
+
+  @@map("penguncian_dosing")
+}
+
+model StatusDaya {
+  id                         String                 @id @default(uuid()) @db.Uuid
+  instalasiId                String                 @db.Uuid @map("instalasi_id")
+  sumberDaya                 SumberDaya             @map("sumber_daya")
+  kapasitasBaterai           Float?                 @db.DoublePrecision @map("kapasitas_baterai")
+  keluaranPanelSurya         Float?                 @db.DoublePrecision @map("keluaran_panel_surya")
+  waktuCatat                 DateTime               @default(now()) @db.Timestamptz(6) @map("waktu_catat")
+  instalasi                  InstalasiNft           @relation("status_daya_instalasi_id", fields: [instalasiId], references: [id])
+
+  @@index([instalasiId, waktuCatat(sort: Desc)])
+  @@map("status_daya")
+}
+
+model KejadianPemadaman {
+  id                         String                 @id @default(uuid()) @db.Uuid
+  instalasiId                String                 @db.Uuid @map("instalasi_id")
+  waktuMulai                 DateTime               @db.Timestamptz(6) @map("waktu_mulai")
+  waktuPulih                 DateTime?              @db.Timestamptz(6) @map("waktu_pulih")
+  kapasitasBateraiAwal       Float                  @db.DoublePrecision @map("kapasitas_baterai_awal")
+  kapasitasBateraiAkhir      Float?                 @db.DoublePrecision @map("kapasitas_baterai_akhir")
+  instalasi                  InstalasiNft           @relation("kejadian_pemadaman_instalasi_id", fields: [instalasiId], references: [id])
+
+  @@map("kejadian_pemadaman")
+}
+
+model Notifikasi {
+  id                         String                 @id @default(uuid()) @db.Uuid
+  penggunaId                 String                 @db.Uuid @map("pengguna_id")
+  jenisKejadian              String                 @db.VarChar(60) @map("jenis_kejadian")
+  tingkat                    TingkatNotifikasi
+  penyebab                   String
+  saranTindakan              String?                @map("saran_tindakan")
+  waktuKirim                 DateTime               @default(now()) @db.Timestamptz(6) @map("waktu_kirim")
+  waktuTanggapan             DateTime?              @db.Timestamptz(6) @map("waktu_tanggapan")
+  pengguna                   Pengguna               @relation("notifikasi_pengguna_id", fields: [penggunaId], references: [id])
+
+  @@index([penggunaId, waktuKirim(sort: Desc)])
+  @@map("notifikasi")
+}
+
+model ReferensiFase {  // [tahap lanjut]
+  id                         String                 @id @default(uuid()) @db.Uuid
+  jenisTanamanId             String                 @db.Uuid @map("jenis_tanaman_id")
+  fase                       String                 @db.VarChar(40)
+  umurMulaiHari              Int                    @map("umur_mulai_hari")
+  umurAkhirHari              Int                    @map("umur_akhir_hari")
+  phMin                      Float                  @db.DoublePrecision @map("ph_min")
+  phMaks                     Float                  @db.DoublePrecision @map("ph_maks")
+  ecMin                      Float                  @db.DoublePrecision @map("ec_min")
+  ecMaks                     Float                  @db.DoublePrecision @map("ec_maks")
+  jenisTanaman               JenisTanaman           @relation("referensi_fase_jenis_tanaman_id", fields: [jenisTanamanId], references: [id])
+
+  @@map("referensi_fase")
+}
+
+model KoreksiLabel {  // [tahap lanjut]
+  id                         String                 @id @default(uuid()) @db.Uuid
+  hasilDeteksiId             String                 @db.Uuid @map("hasil_deteksi_id")
+  kelasKode                  String                 @db.VarChar(40) @map("kelas_kode")
+  dikoreksiOlehId            String                 @db.Uuid @map("dikoreksi_oleh_id")
+  kotakX                     Float                  @db.DoublePrecision @map("kotak_x")
+  kotakY                     Float                  @db.DoublePrecision @map("kotak_y")
+  kotakLebar                 Float                  @db.DoublePrecision @map("kotak_lebar")
+  kotakTinggi                Float                  @db.DoublePrecision @map("kotak_tinggi")
+  waktuKoreksi               DateTime               @default(now()) @db.Timestamptz(6) @map("waktu_koreksi")
+  hasilDeteksi               HasilDeteksi           @relation("koreksi_label_hasil_deteksi_id", fields: [hasilDeteksiId], references: [id])
+  kelas                      KelasKondisi           @relation("koreksi_label_kelas_kode", fields: [kelasKode], references: [kode])
+  dikoreksiOleh              Pengguna               @relation("koreksi_label_dikoreksi_oleh_id", fields: [dikoreksiOlehId], references: [id])
+
+  @@map("koreksi_label")
+}
+
+model PersetujuanBerbagi {  // [tahap lanjut]
+  id                         String                 @id @default(uuid()) @db.Uuid
+  instalasiId                String                 @db.Uuid @map("instalasi_id")
+  disetujuiOlehId            String                 @db.Uuid @map("disetujui_oleh_id")
+  aktif                      Boolean                @default(false)
+  waktuUbah                  DateTime               @default(now()) @db.Timestamptz(6) @map("waktu_ubah")
+  instalasi                  InstalasiNft           @relation("persetujuan_berbagi_instalasi_id", fields: [instalasiId], references: [id])
+  disetujuiOleh              Pengguna               @relation("persetujuan_berbagi_disetujui_oleh_id", fields: [disetujuiOlehId], references: [id])
+
+  @@map("persetujuan_berbagi")
+}

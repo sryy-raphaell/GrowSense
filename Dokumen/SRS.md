@@ -2,34 +2,34 @@
 
 Sistem Otonom Hidroponik NFT Berbasis YOLOv8 dan Multi-Sensor dengan Deteksi Kesehatan Daun, Dosing Nutrisi Adaptif, dan Cadangan Daya Panel Surya
 
-| Informasi | Keterangan |
-| --- | --- |
+| Informasi    | Keterangan                                        |
+| ------------ | ------------------------------------------------- |
 | Project name | GrowSense: Smart Hydroponic NFT Monitoring System |
-| Date | 24 Oktober 2026 |
-| Version | 1.3 |
-| By | Kelompok 4 |
-| Mata kuliah | Analisis dan Desain Perangkat Lunak (ADPL) |
+| Date         | 24 Oktober 2026                                   |
+| Version      | 1.3                                               |
+| By           | Kelompok 4                                        |
+| Mata kuliah  | Analisis dan Desain Perangkat Lunak (ADPL)        |
 
 ## Revision history
 
-| Version | Author | Version description | Date completed |
-| --- | --- | --- | --- |
-| 1.0 | Kelompok 4 | Rilis draf awal SRS GrowSense untuk peninjauan internal. | 8 Oktober 2026 |
-| 1.1 | Kelompok 4 | Pembaruan kriteria penerimaan, penyesuaian nilai usulan pada Lampiran C, dan penyempurnaan alur decision layer. | 11 Oktober 2026 |
-| 1.2 | Kelompok 4 | Penyeragaman satuan EC (mS/cm): konversi TDS ke EC pada FR-01, rentang valid EC pada FR-16, pembedaan sensor prototipe dan sensor target pada 3.2, penambahan butir pada Lampiran C, dan pembaruan versi acuan Use Case Specification. | 21 Oktober 2026 |
-| 1.3 | Kelompok 4 | Penyelarasan pembanding intervensi manusia (bagian 1.2 dan Lampiran C) dengan BPMN AS-IS sebagai gambaran sistem hidroponik yang sudah ada. | 24 Oktober 2026 |
+| Version | Author     | Version description                                                                                                                                                                                                                    | Date completed  |
+| ------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
+| 1.0     | Kelompok 4 | Rilis draf awal SRS GrowSense untuk peninjauan internal.                                                                                                                                                                               | 8 Oktober 2026  |
+| 1.1     | Kelompok 4 | Pembaruan kriteria penerimaan, penyesuaian nilai usulan pada Lampiran C, dan penyempurnaan alur decision layer.                                                                                                                        | 11 Oktober 2026 |
+| 1.2     | Kelompok 4 | Penyeragaman satuan EC (mS/cm): konversi TDS ke EC pada FR-01, rentang valid EC pada FR-16, pembedaan sensor prototipe dan sensor target pada 3.2, penambahan butir pada Lampiran C, dan pembaruan versi acuan Use Case Specification. | 21 Oktober 2026 |
+| 1.3     | Kelompok 4 | Penyelarasan pembanding intervensi manusia (bagian 1.2 dan Lampiran C) dengan BPMN AS-IS sebagai gambaran sistem hidroponik yang sudah ada.                                                                                            | 24 Oktober 2026 |
 
 ## Review history
 
 | Approving party | Version approved | Signature | Date |
-| --- | --- | --- | --- |
-| | | | |
+| --------------- | ---------------- | --------- | ---- |
+|                 |                  |           |      |
 
 ## Approval history
 
 | Reviewer | Version reviewed | Signature | Date |
-| --- | --- | --- | --- |
-| | | | |
+| -------- | ---------------- | --------- | ---- |
+|          |                  |           |      |
 
 ## Daftar isi
 
@@ -53,51 +53,51 @@ Dokumen ini adalah Software Requirement Specification (SRS) untuk GrowSense, sis
 
 GrowSense memantau larutan nutrisi dan lingkungan tanaman melalui multi-sensor, menilai kesehatan daun dengan YOLOv8, lalu mengambil atau menyarankan tindakan korektif. Tujuan produk: meningkatkan keberhasilan pertumbuhan tanaman, mencegah penyakit sedini mungkin, meminimalkan intervensi manusia, dan menjaga pompa serta grow light tetap menyala saat listrik padam. Sistem NFT dipilih untuk mengatasi keterbatasan lahan horizontal.
 
-| Lingkup | Rincian |
-| --- | --- |
-| In-Scope | Pemantauan multi-sensor (pH, TDS/EC, suhu air, level air, suhu udara, kelembapan, cahaya). |
-| | Deteksi kesehatan daun 12 kelas dengan YOLOv8. |
-| | Decision layer untuk membedakan patologi dari defisiensi dan menentukan tindakan. |
-| | Dosing nutrisi adaptif dengan tiga mode operasi (Manual, Setengah AI, Penuh AI). |
-| | Cadangan daya panel surya dan baterai untuk beban prioritas. |
-| | Dashboard web dan aplikasi tersendiri, notifikasi, kontrol manual, riwayat data dan gambar. |
-| | Persiapan dataset untuk pelatihan ulang model. |
-| Out-of-Scope | Skala hidroponik komersial besar (multi-greenhouse) pada tahap ini. |
-| | Integrasi dengan sistem penjualan atau distribusi hasil panen. |
-| Won't have (rilis ini) | Sama dengan Out-of-Scope; lihat 2.2. |
+| Lingkup                | Rincian                                                                                     |
+| ---------------------- | ------------------------------------------------------------------------------------------- |
+| In-Scope               | Pemantauan multi-sensor (pH, TDS/EC, suhu air, level air, suhu udara, kelembapan, cahaya).  |
+|                        | Deteksi kesehatan daun 12 kelas dengan YOLOv8.                                              |
+|                        | Decision layer untuk membedakan patologi dari defisiensi dan menentukan tindakan.           |
+|                        | Dosing nutrisi adaptif dengan tiga mode operasi (Manual, Setengah AI, Penuh AI).            |
+|                        | Cadangan daya panel surya dan baterai untuk beban prioritas.                                |
+|                        | Dashboard web dan aplikasi tersendiri, notifikasi, kontrol manual, riwayat data dan gambar. |
+|                        | Persiapan dataset untuk pelatihan ulang model.                                              |
+| Out-of-Scope           | Skala hidroponik komersial besar (multi-greenhouse) pada tahap ini.                         |
+|                        | Integrasi dengan sistem penjualan atau distribusi hasil panen.                              |
+| Won't have (rilis ini) | Sama dengan Out-of-Scope; lihat 2.2.                                                        |
 
 ### 1.2 Product value
 
 Pemilik memperoleh tanaman yang lebih terjaga tanpa harus memeriksa kondisi larutan dan daun setiap saat. Nilai produk dinyatakan dengan target terukur berikut.
 
-| Nilai | Target | Pengukuran |
-| --- | --- | --- |
-| Intervensi manusia minimal | Pemeriksaan fisik rutin maksimal 1 kali per minggu; pemilik bertindak terutama saat ada notifikasi (usulan; pembanding: sistem hidroponik yang sudah ada sebagaimana digambarkan pada BPMN AS-IS, yaitu deteksi daun sehat atau rusak, dosing otomatis, daya cadangan baterai atau aki, dan penanganan tanaman sakit secara manual oleh pemilik). | Catatan frekuensi pemeriksaan selama uji lapangan, dibandingkan dengan sistem pembanding |
-| Deteksi dini | Penyakit atau defisiensi terdeteksi dalam satu siklus pengambilan gambar (maksimal 30 menit) dan dinotifikasikan maksimal 30 detik setelah deteksi. | Log deteksi dan notifikasi |
-| Kualitas deteksi | mAP@0,5 minimal 0,90 pada 12 kelas. | Evaluasi model (REL-06) |
-| Ketahanan terhadap pemadaman | Pompa dan grow light menyala minimal 8 jam (target 12 jam) tanpa listrik utama. | Uji pemadaman (REL-05) |
+| Nilai                        | Target                                                                                                                                                                                                                                                                                                                                            | Pengukuran                                                                               |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Intervensi manusia minimal   | Pemeriksaan fisik rutin maksimal 1 kali per minggu; pemilik bertindak terutama saat ada notifikasi (usulan; pembanding: sistem hidroponik yang sudah ada sebagaimana digambarkan pada BPMN AS-IS, yaitu deteksi daun sehat atau rusak, dosing otomatis, daya cadangan baterai atau aki, dan penanganan tanaman sakit secara manual oleh pemilik). | Catatan frekuensi pemeriksaan selama uji lapangan, dibandingkan dengan sistem pembanding |
+| Deteksi dini                 | Penyakit atau defisiensi terdeteksi dalam satu siklus pengambilan gambar (maksimal 30 menit) dan dinotifikasikan maksimal 30 detik setelah deteksi.                                                                                                                                                                                               | Log deteksi dan notifikasi                                                               |
+| Kualitas deteksi             | mAP@0,5 minimal 0,90 pada 12 kelas.                                                                                                                                                                                                                                                                                                               | Evaluasi model (REL-06)                                                                  |
+| Ketahanan terhadap pemadaman | Pompa dan grow light menyala minimal 8 jam (target 12 jam) tanpa listrik utama.                                                                                                                                                                                                                                                                   | Uji pemadaman (REL-05)                                                                   |
 
 ### 1.3 Intended audience
 
 **Pengguna produk**
 
-| Kelompok pengguna | Kebutuhan utama |
-| --- | --- |
-| Petani hidroponik | Pemantauan dan perawatan otomatis, peringatan dini penyakit. |
-| Penggiat hobi | Dashboard mudah dipahami, kontrol manual, dan opsi mode otomatis. |
-| Pengguna dengan waktu terbatas | Sistem berjalan mandiri dengan notifikasi hanya saat perlu tindakan. |
-| Peneliti / open source data | Akses riwayat data dan gambar (atas izin pemilik) untuk analisis dan pengembangan model. |
-| Dosen pengampu (opsional) | Melihat status dan data sistem untuk keperluan evaluasi. |
+| Kelompok pengguna              | Kebutuhan utama                                                                          |
+| ------------------------------ | ---------------------------------------------------------------------------------------- |
+| Petani hidroponik              | Pemantauan dan perawatan otomatis, peringatan dini penyakit.                             |
+| Penggiat hobi                  | Dashboard mudah dipahami, kontrol manual, dan opsi mode otomatis.                        |
+| Pengguna dengan waktu terbatas | Sistem berjalan mandiri dengan notifikasi hanya saat perlu tindakan.                     |
+| Peneliti / open source data    | Akses riwayat data dan gambar (atas izin pemilik) untuk analisis dan pengembangan model. |
+| Dosen pengampu (opsional)      | Melihat status dan data sistem untuk keperluan evaluasi.                                 |
 
 **Pembaca dokumen dan cara membacanya**
 
-| Pembaca | Bagian yang dibaca |
-| --- | --- |
-| Pengembang web (Next.js) | Bab 2 (FR-02, FR-09 hingga FR-14, FR-17, FR-18), 3.1, 3.3, 3.4, Bab 4. |
-| Pengembang embedded/IoT | Bab 2 (FR-01, FR-11, FR-15, FR-16), 3.2, 3.4, 4.4 (REL-02, REL-03, REL-05). |
-| Pengembang AI | Bab 2 (FR-03 hingga FR-06, FR-18), 4.4 (REL-06, REL-08), 4.6 (MNT-06). |
-| Penguji / QA | Bab 2 (Acceptance Criteria), Bab 4 (kolom Cara verifikasi), Lampiran A. |
-| Dosen pengampu | Seluruh dokumen; Lampiran A untuk ketertelusuran dan Lampiran C untuk asumsi. |
+| Pembaca                  | Bagian yang dibaca                                                            |
+| ------------------------ | ----------------------------------------------------------------------------- |
+| Pengembang web (Next.js) | Bab 2 (FR-02, FR-09 hingga FR-14, FR-17, FR-18), 3.1, 3.3, 3.4, Bab 4.        |
+| Pengembang embedded/IoT  | Bab 2 (FR-01, FR-11, FR-15, FR-16), 3.2, 3.4, 4.4 (REL-02, REL-03, REL-05).   |
+| Pengembang AI            | Bab 2 (FR-03 hingga FR-06, FR-18), 4.4 (REL-06, REL-08), 4.6 (MNT-06).        |
+| Penguji / QA             | Bab 2 (Acceptance Criteria), Bab 4 (kolom Cara verifikasi), Lampiran A.       |
+| Dosen pengampu           | Seluruh dokumen; Lampiran A untuk ketertelusuran dan Lampiran C untuk asumsi. |
 
 ### 1.4 Intended use
 
@@ -390,20 +390,20 @@ Prioritas memakai MoSCoW (Must, Should, Could, Won't). Setiap kebutuhan memiliki
 
 ### Aturan kunci decision layer (ringkasan)
 
-| Kondisi | Tindakan |
-| --- | --- |
-| PATOLOGI (penyakit/hama) | Kunci dosing, simpan bukti, kirim notifikasi isolasi tanaman (FR-07). |
-| DEFISIENSI_NPK (terkonfirmasi sensor) | Dosing otomatis atau rekomendasi sesuai mode (FR-06). |
-| DEFISIENSI_TIDAK_TERKONFIRMASI | Notifikasi tinjauan; tanpa dosing otomatis (FR-05). |
-| SEHAT | Pertahankan setpoint (FR-08). |
-| Listrik utama padam | Beralih ke daya cadangan; prioritaskan pompa dan grow light (FR-15). |
-| Sensor error | Tandai sensor dan hentikan aksi yang bergantung padanya (FR-16). |
+| Kondisi                               | Tindakan                                                              |
+| ------------------------------------- | --------------------------------------------------------------------- |
+| PATOLOGI (penyakit/hama)              | Kunci dosing, simpan bukti, kirim notifikasi isolasi tanaman (FR-07). |
+| DEFISIENSI_NPK (terkonfirmasi sensor) | Dosing otomatis atau rekomendasi sesuai mode (FR-06).                 |
+| DEFISIENSI_TIDAK_TERKONFIRMASI        | Notifikasi tinjauan; tanpa dosing otomatis (FR-05).                   |
+| SEHAT                                 | Pertahankan setpoint (FR-08).                                         |
+| Listrik utama padam                   | Beralih ke daya cadangan; prioritaskan pompa dan grow light (FR-15).  |
+| Sensor error                          | Tandai sensor dan hentikan aksi yang bergantung padanya (FR-16).      |
 
 ### 2.2 Won't have (rilis ini)
 
-| ID | Item |
-| --- | --- |
-| W-01 | Pengelolaan skala komersial multi-greenhouse. |
+| ID   | Item                                                           |
+| ---- | -------------------------------------------------------------- |
+| W-01 | Pengelolaan skala komersial multi-greenhouse.                  |
 | W-02 | Integrasi dengan sistem penjualan atau distribusi hasil panen. |
 
 ---
@@ -421,20 +421,20 @@ Prioritas memakai MoSCoW (Must, Should, Could, Won't). Setiap kebutuhan memiliki
 
 ### 3.2 Hardware interface requirements
 
-| Komponen | Antarmuka ke ESP32-S3 | Peran |
-| --- | --- | --- |
-| ESP32-S3 | - | Mikrokontroler utama: membaca sensor, mengendalikan relay, klien MQTT melalui Wi-Fi 2.4 GHz. |
-| PH-4502C | Analog (ADC) | Sensor pH larutan. |
-| SEN-0171 (TDS), sensor prototipe | Analog (ADC) | Sensor TDS/EC larutan nutrisi pada prototipe; rentang baca sampai 2,0 mS/cm (TDS 1000 ppm). |
-| Sensor EC target | Analog (ADC) atau sesuai sensor | Pengganti SEN-0171 pada tahap lanjutan; mampu membaca EC minimal 0 sampai 4,0 mS/cm agar sesuai batas aman setpoint pada FR-09. |
-| DS18B20 | 1-Wire | Sensor suhu air. |
-| DHT22 | Digital 1 kabel | Sensor suhu dan kelembapan udara. |
-| JSN-SR04T | Digital (trigger/echo) | Sensor ultrasonik level air tandon. |
-| BH1750 | I2C | Sensor intensitas cahaya. |
-| Relay 4 channel | Digital (GPIO) | Saklar pompa sirkulasi (2 pompa celup), pompa peristaltik dosing, dan grow light LED. |
-| Kamera USB atau modul kamera | - | Pengambil gambar daun (jumlah, posisi, dan spesifikasi ditetapkan pada tahap desain; resolusi minimal 640 x 640 piksel). |
-| Unit inferensi | LAN/Wi-Fi | Laptop (saat ini), Raspberry Pi 5 (rencana), atau server. Spesifikasi minimum pada COM-04. |
-| Panel surya, baterai, pengatur daya | Sinyal status daya | Cadangan daya untuk pompa sirkulasi, grow light, dan ESP32-S3 selama 8 hingga 12 jam. Kapasitas (Wp, Ah) ditetapkan pada desain kelistrikan. |
+| Komponen                            | Antarmuka ke ESP32-S3           | Peran                                                                                                                                        |
+| ----------------------------------- | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| ESP32-S3                            | -                               | Mikrokontroler utama: membaca sensor, mengendalikan relay, klien MQTT melalui Wi-Fi 2.4 GHz.                                                 |
+| PH-4502C                            | Analog (ADC)                    | Sensor pH larutan.                                                                                                                           |
+| SEN-0171 (TDS), sensor prototipe    | Analog (ADC)                    | Sensor TDS/EC larutan nutrisi pada prototipe; rentang baca sampai 2,0 mS/cm (TDS 1000 ppm).                                                  |
+| Sensor EC target                    | Analog (ADC) atau sesuai sensor | Pengganti SEN-0171 pada tahap lanjutan; mampu membaca EC minimal 0 sampai 4,0 mS/cm agar sesuai batas aman setpoint pada FR-09.              |
+| DS18B20                             | 1-Wire                          | Sensor suhu air.                                                                                                                             |
+| DHT22                               | Digital 1 kabel                 | Sensor suhu dan kelembapan udara.                                                                                                            |
+| JSN-SR04T                           | Digital (trigger/echo)          | Sensor ultrasonik level air tandon.                                                                                                          |
+| BH1750                              | I2C                             | Sensor intensitas cahaya.                                                                                                                    |
+| Relay 4 channel                     | Digital (GPIO)                  | Saklar pompa sirkulasi (2 pompa celup), pompa peristaltik dosing, dan grow light LED.                                                        |
+| Kamera USB atau modul kamera        | -                               | Pengambil gambar daun (jumlah, posisi, dan spesifikasi ditetapkan pada tahap desain; resolusi minimal 640 x 640 piksel).                     |
+| Unit inferensi                      | LAN/Wi-Fi                       | Laptop (saat ini), Raspberry Pi 5 (rencana), atau server. Spesifikasi minimum pada COM-04.                                                   |
+| Panel surya, baterai, pengatur daya | Sinyal status daya              | Cadangan daya untuk pompa sirkulasi, grow light, dan ESP32-S3 selama 8 hingga 12 jam. Kapasitas (Wp, Ah) ditetapkan pada desain kelistrikan. |
 
 Daftar komponen di atas adalah acuan perancangan dan dapat diganti selama memenuhi rentang ukur dan antarmuka yang tertera. Penggantian sensor EC tidak mengubah kebutuhan fungsional karena nilai dikirim sebagai EC (mS/cm).
 
@@ -442,15 +442,15 @@ Jaringan: LAN/Wi-Fi lokal antara ESP32-S3, broker MQTT, unit inferensi, dan serv
 
 ### 3.3 Software interface requirements
 
-| Komponen | Versi / spesifikasi | Peran |
-| --- | --- | --- |
-| Next.js | Versi stabil terbaru, Node.js LTS | Dashboard web dan API server. |
-| Prisma | Versi stabil terbaru | ORM akses basis data. |
-| PostgreSQL | 15 atau lebih baru | Data sensor, pengguna, setpoint, log keputusan, metadata gambar. |
-| YOLOv8 | Python 3.10 atau lebih baru | Model deteksi 12 kelas pada unit inferensi. |
-| Broker MQTT | Lokal; MQTT 3.1.1 atau 5 | Perantara pesan perangkat, unit inferensi, dan server. |
-| Firmware ESP32-S3 | Arduino framework atau ESP-IDF | Pembacaan sensor, kontrol relay, klien MQTT. |
-| Penyimpanan gambar | Berkas di server | Gambar dengan referensi di basis data. |
+| Komponen           | Versi / spesifikasi               | Peran                                                            |
+| ------------------ | --------------------------------- | ---------------------------------------------------------------- |
+| Next.js            | Versi stabil terbaru, Node.js LTS | Dashboard web dan API server.                                    |
+| Prisma             | Versi stabil terbaru              | ORM akses basis data.                                            |
+| PostgreSQL         | 15 atau lebih baru                | Data sensor, pengguna, setpoint, log keputusan, metadata gambar. |
+| YOLOv8             | Python 3.10 atau lebih baru       | Model deteksi 12 kelas pada unit inferensi.                      |
+| Broker MQTT        | Lokal; MQTT 3.1.1 atau 5          | Perantara pesan perangkat, unit inferensi, dan server.           |
+| Firmware ESP32-S3  | Arduino framework atau ESP-IDF    | Pembacaan sensor, kontrol relay, klien MQTT.                     |
+| Penyimpanan gambar | Berkas di server                  | Gambar dengan referensi di basis data.                           |
 
 ### 3.4 Communication interface requirements
 
@@ -468,143 +468,143 @@ Setiap persyaratan memiliki ID, nilai terukur, dan cara verifikasi (uji, inspeks
 
 ### 4.1 Security
 
-| ID | Persyaratan | Cara verifikasi |
-| --- | --- | --- |
-| SEC-01 | Kata sandi disimpan sebagai hash (bcrypt atau Argon2) dan tidak pernah sebagai teks biasa. | Inspeksi basis data dan tinjauan kode |
-| SEC-02 | Sesi berlaku 60 menit; setelah 3 kali gagal login berturut-turut, login ditunda 5 menit. | Uji fungsional |
-| SEC-03 | Otorisasi RBAC dengan peran Owner dan Viewer. Hanya Owner dan decision layer yang dapat mengirim perintah ke pompa dan dosing. | Uji otorisasi pada seluruh endpoint kontrol |
-| SEC-04 | Komunikasi klien-server memakai HTTPS (minimal TLS 1.2, TLS 1.3 diutamakan). Broker MQTT memakai autentikasi pengguna dan kata sandi, serta TLS bila lalu lintas melewati jaringan di luar LAN. | Pemindaian konfigurasi TLS dan inspeksi broker |
-| SEC-05 | Data pribadi pemilik (nama, email) dienkripsi saat disimpan (AES-256) bila server berada di cloud, dan tidak dibagikan tanpa persetujuan. | Inspeksi konfigurasi |
+| ID     | Persyaratan                                                                                                                                                                                                  | Cara verifikasi                                         |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------- |
+| SEC-01 | Kata sandi disimpan sebagai hash (bcrypt atau Argon2) dan tidak pernah sebagai teks biasa.                                                                                                                   | Inspeksi basis data dan tinjauan kode                   |
+| SEC-02 | Sesi berlaku 60 menit; setelah 3 kali gagal login berturut-turut, login ditunda 5 menit.                                                                                                                     | Uji fungsional                                          |
+| SEC-03 | Otorisasi RBAC dengan peran Owner dan Viewer. Hanya Owner dan decision layer yang dapat mengirim perintah ke pompa dan dosing.                                                                               | Uji otorisasi pada seluruh endpoint kontrol             |
+| SEC-04 | Komunikasi klien-server memakai HTTPS (minimal TLS 1.2, TLS 1.3 diutamakan). Broker MQTT memakai autentikasi pengguna dan kata sandi, serta TLS bila lalu lintas melewati jaringan di luar LAN.              | Pemindaian konfigurasi TLS dan inspeksi broker          |
+| SEC-05 | Data pribadi pemilik (nama, email) dienkripsi saat disimpan (AES-256) bila server berada di cloud, dan tidak dibagikan tanpa persetujuan.                                                                    | Inspeksi konfigurasi                                    |
 | SEC-06 | Firmware menolak perintah dosing yang melebihi batas maksimum per siklus dan per hari, walaupun perintah berasal dari server. Nilai batas ditetapkan saat kalibrasi pompa dan dicatat sebelum uji integrasi. | Uji meja dengan perintah melebihi batas (0 pelanggaran) |
-| SEC-07 | Sebelum rilis, dilakukan uji keamanan terhadap kategori OWASP Top 10 tanpa temuan tingkat High atau Critical. | Laporan uji keamanan |
+| SEC-07 | Sebelum rilis, dilakukan uji keamanan terhadap kategori OWASP Top 10 tanpa temuan tingkat High atau Critical.                                                                                                | Laporan uji keamanan                                    |
 
 ### 4.2 Capacity
 
-| ID | Persyaratan | Cara verifikasi |
-| --- | --- | --- |
+| ID     | Persyaratan                                                                                                                                                                                                                                                                                                                              | Cara verifikasi                             |
+| ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
 | CAP-01 | Data sensor berjumlah 7 nilai per siklus. Bila semua nilai dibaca tiap 1 menit dan disimpan satu baris per nilai: 10.080 baris/hari (sekitar 3,68 juta/tahun). Dengan pembagian interval pada FR-01: 6.192 baris/hari (sekitar 2,26 juta/tahun). Basis data harus menampung minimal 5 juta baris tanpa kueri dashboard melebihi 3 detik. | Uji beban dengan 5 juta baris data sintetis |
-| CAP-02 | Gambar (asumsi 1 kamera, 1 gambar per 30 menit, sekitar 300 KB per gambar): sekitar 14 MB/hari atau 5 GB/tahun. Penyimpanan server minimal 50 GB. | Analisis dan pengukuran saat uji |
-| CAP-03 | Retensi: data sensor mentah 12 bulan lalu dirangkum per jam; log keputusan 12 bulan; gambar tanpa label diarsipkan setelah 90 hari; gambar berlabel dipertahankan untuk dataset. | Inspeksi kebijakan retensi |
-| CAP-04 | Sistem melayani minimal 5 pengguna aktif bersamaan (1 Owner dan beberapa Viewer) tanpa error timeout. | Uji beban 5 sesi |
+| CAP-02 | Gambar (asumsi 1 kamera, 1 gambar per 30 menit, sekitar 300 KB per gambar): sekitar 14 MB/hari atau 5 GB/tahun. Penyimpanan server minimal 50 GB.                                                                                                                                                                                        | Analisis dan pengukuran saat uji            |
+| CAP-03 | Retensi: data sensor mentah 12 bulan lalu dirangkum per jam; log keputusan 12 bulan; gambar tanpa label diarsipkan setelah 90 hari; gambar berlabel dipertahankan untuk dataset.                                                                                                                                                         | Inspeksi kebijakan retensi                  |
+| CAP-04 | Sistem melayani minimal 5 pengguna aktif bersamaan (1 Owner dan beberapa Viewer) tanpa error timeout.                                                                                                                                                                                                                                    | Uji beban 5 sesi                            |
 
 ### 4.3 Compatibility
 
-| ID | Persyaratan | Cara verifikasi |
-| --- | --- | --- |
-| COM-01 | Browser minimal: Chrome 110, Firefox 110, Edge 110, Safari 16. | Uji lintas browser |
-| COM-02 | Sistem operasi klien: Windows 10/11, macOS, Linux, Android 10 atau lebih baru, iOS 15 atau lebih baru. | Uji pada perangkat sampel |
-| COM-03 | Server dan unit inferensi: Linux 64-bit (Ubuntu/Debian/Raspberry Pi OS), Python 3.10 atau lebih baru, PostgreSQL 15 atau lebih baru, Node.js versi LTS. | Inspeksi lingkungan |
-| COM-04 | Perangkat keras minimum unit inferensi: laptop dengan RAM minimal 8 GB, atau Raspberry Pi 5 dengan RAM minimal 8 GB (usulan). ESP32-S3 terhubung ke Wi-Fi 2.4 GHz. | Uji pada perangkat target |
-| COM-05 | Pesan telemetri berformat JSON UTF-8 dengan kolom schema_version agar firmware dan server berbeda versi tetap kompatibel. | Uji kompatibilitas dua versi skema |
+| ID     | Persyaratan                                                                                                                                                        | Cara verifikasi                    |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------- |
+| COM-01 | Browser minimal: Chrome 110, Firefox 110, Edge 110, Safari 16.                                                                                                     | Uji lintas browser                 |
+| COM-02 | Sistem operasi klien: Windows 10/11, macOS, Linux, Android 10 atau lebih baru, iOS 15 atau lebih baru.                                                             | Uji pada perangkat sampel          |
+| COM-03 | Server dan unit inferensi: Linux 64-bit (Ubuntu/Debian/Raspberry Pi OS), Python 3.10 atau lebih baru, PostgreSQL 15 atau lebih baru, Node.js versi LTS.            | Inspeksi lingkungan                |
+| COM-04 | Perangkat keras minimum unit inferensi: laptop dengan RAM minimal 8 GB, atau Raspberry Pi 5 dengan RAM minimal 8 GB (usulan). ESP32-S3 terhubung ke Wi-Fi 2.4 GHz. | Uji pada perangkat target          |
+| COM-05 | Pesan telemetri berformat JSON UTF-8 dengan kolom schema_version agar firmware dan server berbeda versi tetap kompatibel.                                          | Uji kompatibilitas dua versi skema |
 
 ### 4.4 Reliability
 
-| ID | Persyaratan | Cara verifikasi |
-| --- | --- | --- |
-| REL-01 | Ketersediaan layanan server (dashboard, API, penyimpanan) minimal 99% per bulan (maksimal sekitar 7,2 jam tidak tersedia), di luar pemeliharaan terjadwal yang diumumkan. | Log uptime |
-| REL-02 | Fail-safe lokal: bila koneksi ke broker atau server terputus, ESP32-S3 mempertahankan pompa sirkulasi dan jadwal grow light terakhir, dan menghentikan dosing otomatis sampai koneksi pulih. | Uji putus jaringan 1 jam |
-| REL-03 | MTBF unit kontrol minimal 720 jam (30 hari) operasi tanpa restart tidak terencana. | Log uptime perangkat selama uji 30 hari |
-| REL-04 | Pemulihan layanan: RTO maksimal 4 jam dan RPO maksimal 24 jam (cadangan basis data harian otomatis). | Uji pemulihan dari cadangan |
-| REL-05 | Pompa sirkulasi dan grow light tetap menyala minimal 8 jam (target 12 jam) saat listrik utama padam. | Uji pemadaman terkontrol |
-| REL-06 | Akurasi model YOLOv8: mAP@0,5 minimal 0,90 pada data uji (12 kelas). | Evaluasi model pada data uji |
-| REL-07 | Keberhasilan pembacaan sensor: minimal 95% pembacaan valid per 24 jam. | Rasio log pembacaan valid |
-| REL-08 | Waktu inferensi maksimal 500 ms per bingkai pada unit inferensi target (acuan awal laptop sekitar 5 ms). | Pengukuran pada perangkat target |
+| ID     | Persyaratan                                                                                                                                                                                  | Cara verifikasi                         |
+| ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| REL-01 | Ketersediaan layanan server (dashboard, API, penyimpanan) minimal 99% per bulan (maksimal sekitar 7,2 jam tidak tersedia), di luar pemeliharaan terjadwal yang diumumkan.                    | Log uptime                              |
+| REL-02 | Fail-safe lokal: bila koneksi ke broker atau server terputus, ESP32-S3 mempertahankan pompa sirkulasi dan jadwal grow light terakhir, dan menghentikan dosing otomatis sampai koneksi pulih. | Uji putus jaringan 1 jam                |
+| REL-03 | MTBF unit kontrol minimal 720 jam (30 hari) operasi tanpa restart tidak terencana.                                                                                                           | Log uptime perangkat selama uji 30 hari |
+| REL-04 | Pemulihan layanan: RTO maksimal 4 jam dan RPO maksimal 24 jam (cadangan basis data harian otomatis).                                                                                         | Uji pemulihan dari cadangan             |
+| REL-05 | Pompa sirkulasi dan grow light tetap menyala minimal 8 jam (target 12 jam) saat listrik utama padam.                                                                                         | Uji pemadaman terkontrol                |
+| REL-06 | Akurasi model YOLOv8: mAP@0,5 minimal 0,90 pada data uji (12 kelas).                                                                                                                         | Evaluasi model pada data uji            |
+| REL-07 | Keberhasilan pembacaan sensor: minimal 95% pembacaan valid per 24 jam.                                                                                                                       | Rasio log pembacaan valid               |
+| REL-08 | Waktu inferensi maksimal 500 ms per bingkai pada unit inferensi target (acuan awal laptop sekitar 5 ms).                                                                                     | Pengukuran pada perangkat target        |
 
 ### 4.5 Scalability
 
-| ID | Persyaratan | Cara verifikasi |
-| --- | --- | --- |
-| SCA-01 | Sistem melayani satu instalasi NFT dan dapat menambah hingga 5 node ESP32-S3 (rak) tanpa mengubah skema basis data atau struktur topik MQTT (topik memuat device_id). | Uji simulasi 5 node |
-| SCA-02 | Server menerima dan menyimpan minimal 10 pesan MQTT per detik. | Uji beban |
+| ID     | Persyaratan                                                                                                                                                                    | Cara verifikasi                    |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------- |
+| SCA-01 | Sistem melayani satu instalasi NFT dan dapat menambah hingga 5 node ESP32-S3 (rak) tanpa mengubah skema basis data atau struktur topik MQTT (topik memuat device_id).          | Uji simulasi 5 node                |
+| SCA-02 | Server menerima dan menyimpan minimal 10 pesan MQTT per detik.                                                                                                                 | Uji beban                          |
 | SCA-03 | Auto-scaling horizontal tidak diperlukan pada rilis ini (satu server). Unit inferensi dapat dipindah dari laptop ke Raspberry Pi 5 atau server tanpa mengubah antarmuka pesan. | Inspeksi desain dan uji pemindahan |
 
 ### 4.6 Maintainability
 
-| ID | Persyaratan | Cara verifikasi |
-| --- | --- | --- |
-| MNT-01 | Kode dikelola dengan Git dan setiap perubahan melalui pull request. | Inspeksi repositori |
-| MNT-02 | Pipeline CI/CD (mis. GitHub Actions) menjalankan lint, build, dan uji otomatis pada setiap push, serta melakukan deployment otomatis. | Inspeksi pipeline |
-| MNT-03 | Cakupan unit test minimal 80% untuk decision layer dan logika dosing, dan minimal 60% untuk keseluruhan kode server. | Laporan coverage |
-| MNT-04 | Logging terpusat dengan level INFO/WARN/ERROR untuk aplikasi dan decision layer; retensi 90 hari. | Inspeksi log |
-| MNT-05 | Kalibrasi sensor: pH tiap 1 minggu; TDS/EC tiap 2 minggu; suhu air, suhu udara, level air, dan cahaya tiap 1 bulan (usulan, dalam rentang seminggu hingga sebulan sesuai jenis dan kualitas sensor). Jadwal tertulis pada panduan pemeliharaan. | Inspeksi panduan pemeliharaan |
-| MNT-06 | Pelatihan ulang model dilakukan bila mAP@0,5 pada data uji terbaru di bawah 0,85 atau tersedia minimal 500 gambar berlabel baru. | Tinjauan evaluasi model berkala |
-| MNT-07 | Setpoint, interval pembacaan, interval gambar, dan ambang keyakinan dapat diubah tanpa mengubah firmware. | Demonstrasi |
-| MNT-08 | Bug kritis (berdampak pada dosing atau pompa) diperbaiki maksimal 7 hari sejak dilaporkan (usulan). | Tinjauan catatan isu |
+| ID     | Persyaratan                                                                                                                                                                                                                                     | Cara verifikasi                 |
+| ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
+| MNT-01 | Kode dikelola dengan Git dan setiap perubahan melalui pull request.                                                                                                                                                                             | Inspeksi repositori             |
+| MNT-02 | Pipeline CI/CD (mis. GitHub Actions) menjalankan lint, build, dan uji otomatis pada setiap push, serta melakukan deployment otomatis.                                                                                                           | Inspeksi pipeline               |
+| MNT-03 | Cakupan unit test minimal 80% untuk decision layer dan logika dosing, dan minimal 60% untuk keseluruhan kode server.                                                                                                                            | Laporan coverage                |
+| MNT-04 | Logging terpusat dengan level INFO/WARN/ERROR untuk aplikasi dan decision layer; retensi 90 hari.                                                                                                                                               | Inspeksi log                    |
+| MNT-05 | Kalibrasi sensor: pH tiap 1 minggu; TDS/EC tiap 2 minggu; suhu air, suhu udara, level air, dan cahaya tiap 1 bulan (usulan, dalam rentang seminggu hingga sebulan sesuai jenis dan kualitas sensor). Jadwal tertulis pada panduan pemeliharaan. | Inspeksi panduan pemeliharaan   |
+| MNT-06 | Pelatihan ulang model dilakukan bila mAP@0,5 pada data uji terbaru di bawah 0,85 atau tersedia minimal 500 gambar berlabel baru.                                                                                                                | Tinjauan evaluasi model berkala |
+| MNT-07 | Setpoint, interval pembacaan, interval gambar, dan ambang keyakinan dapat diubah tanpa mengubah firmware.                                                                                                                                       | Demonstrasi                     |
+| MNT-08 | Bug kritis (berdampak pada dosing atau pompa) diperbaiki maksimal 7 hari sejak dilaporkan (usulan).                                                                                                                                             | Tinjauan catatan isu            |
 
 ### 4.7 Usability
 
-| ID | Persyaratan | Cara verifikasi |
-| --- | --- | --- |
-| USA-01 | Skor System Usability Scale (SUS) minimal 75 pada evaluasi dengan minimal 5 responden. | Kuesioner SUS |
+| ID     | Persyaratan                                                                                                                                             | Cara verifikasi                |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| USA-01 | Skor System Usability Scale (SUS) minimal 75 pada evaluasi dengan minimal 5 responden.                                                                  | Kuesioner SUS                  |
 | USA-02 | Pengguna baru dapat melakukan tiga tugas utama (melihat status, mengubah mode, mengontrol pompa) dalam waktu maksimal 15 menit setelah panduan singkat. | Uji penggunaan dengan pengguna |
-| USA-03 | Pencegahan kesalahan: konfirmasi sebelum dosing manual dan sebelum beralih ke Penuh AI; pesan galat memuat penyebab dan langkah perbaikan. | Demonstrasi dan inspeksi UI |
-| USA-04 | Antarmuka berbahasa Indonesia; kontrol manual dapat dicapai maksimal 3 klik dari dashboard. | Inspeksi UI |
-| USA-05 | Memenuhi aksesibilitas WCAG 2.1 Level AA (lihat 3.1). | Audit aksesibilitas |
+| USA-03 | Pencegahan kesalahan: konfirmasi sebelum dosing manual dan sebelum beralih ke Penuh AI; pesan galat memuat penyebab dan langkah perbaikan.              | Demonstrasi dan inspeksi UI    |
+| USA-04 | Antarmuka berbahasa Indonesia; kontrol manual dapat dicapai maksimal 3 klik dari dashboard.                                                             | Inspeksi UI                    |
+| USA-05 | Memenuhi aksesibilitas WCAG 2.1 Level AA (lihat 3.1).                                                                                                   | Audit aksesibilitas            |
 
 ### 4.8 Other non-functional requirements
 
-| ID | Persyaratan | Cara verifikasi |
-| --- | --- | --- |
+| ID     | Persyaratan                                                                                                                                                                                                          | Cara verifikasi                          |
+| ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
 | OTH-01 | Kepatuhan UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi: hanya data pribadi minimum (nama, email) yang dikumpulkan; berbagi data memerlukan persetujuan eksplisit; pemilik dapat menghapus akun dan datanya. | Inspeksi alur data dan fitur penghapusan |
-| OTH-02 | Kinerja: lihat tabel waktu respons di bawah. | Pengukuran sesuai tabel |
-| OTH-03 | Keselamatan listrik: proteksi arus (sekering) pada jalur pompa dan baterai; perangkat elektronik dalam enclosure minimal IP54 (usulan) dan terpisah dari jalur air. | Inspeksi instalasi |
-| OTH-04 | Kondisi lingkungan operasi: suhu 10 hingga 40 °C dan kelembapan hingga 95% tanpa kondensasi (usulan). | Inspeksi spesifikasi komponen |
-| OTH-05 | Kendala proyek: biaya komponen dan waktu. Pengembangan berjalan bertahap (Iterative and Incremental); fitur Could ditunda ke tahap lanjutan. | Tinjauan rencana iterasi |
+| OTH-02 | Kinerja: lihat tabel waktu respons di bawah.                                                                                                                                                                         | Pengukuran sesuai tabel                  |
+| OTH-03 | Keselamatan listrik: proteksi arus (sekering) pada jalur pompa dan baterai; perangkat elektronik dalam enclosure minimal IP54 (usulan) dan terpisah dari jalur air.                                                  | Inspeksi instalasi                       |
+| OTH-04 | Kondisi lingkungan operasi: suhu 10 hingga 40 °C dan kelembapan hingga 95% tanpa kondensasi (usulan).                                                                                                                | Inspeksi spesifikasi komponen            |
+| OTH-05 | Kendala proyek: biaya komponen dan waktu. Pengembangan berjalan bertahap (Iterative and Incremental); fitur Could ditunda ke tahap lanjutan.                                                                         | Tinjauan rencana iterasi                 |
 
 **Waktu respons (OTH-02).** Diukur pada jaringan lokal dengan maksimal 5 pengguna aktif.
 
-| Operasi | Batas waktu | Terkait |
-| --- | --- | --- |
-| Login hingga dashboard tampil | 3 detik | FR-17, FR-12 |
-| Dashboard tampil | 3 detik | FR-12 |
-| Simpan setpoint | 2 detik | FR-09 |
-| Ganti mode operasi | 2 detik | FR-10 |
-| Aksi manual terlihat pada perangkat | 3 detik | FR-11 |
-| Data sensor tersimpan setelah pembacaan | 5 detik | FR-02 |
-| Keputusan dosing setelah deteksi | 10 detik | FR-06 |
-| Notifikasi terkirim setelah kejadian | 30 detik | FR-13 |
-| Hasil filter riwayat tampil | 5 detik | FR-14 |
+| Operasi                                 | Batas waktu | Terkait      |
+| --------------------------------------- | ----------- | ------------ |
+| Login hingga dashboard tampil           | 3 detik     | FR-17, FR-12 |
+| Dashboard tampil                        | 3 detik     | FR-12        |
+| Simpan setpoint                         | 2 detik     | FR-09        |
+| Ganti mode operasi                      | 2 detik     | FR-10        |
+| Aksi manual terlihat pada perangkat     | 3 detik     | FR-11        |
+| Data sensor tersimpan setelah pembacaan | 5 detik     | FR-02        |
+| Keputusan dosing setelah deteksi        | 10 detik    | FR-06        |
+| Notifikasi terkirim setelah kejadian    | 30 detik    | FR-13        |
+| Hasil filter riwayat tampil             | 5 detik     | FR-14        |
 
 ---
 
 ## 5 Definitions and acronyms
 
-| Istilah | Definisi |
-| --- | --- |
-| NFT | Nutrient Film Technique, metode hidroponik dengan lapisan tipis larutan nutrisi yang mengalir di sepanjang akar. |
-| SRS | Software Requirement Specification. |
-| YOLOv8 | You Only Look Once versi 8, model deteksi objek waktu nyata. |
-| mAP@0,5 | Mean Average Precision pada ambang IoU 0,5, ukuran kualitas deteksi objek. |
-| EC / TDS | Electrical Conductivity / Total Dissolved Solids, ukuran konsentrasi nutrisi terlarut. |
-| NPK | Nitrogen, Fosfor, dan Kalium, unsur hara makro utama. |
-| MQTT / QoS | Message Queuing Telemetry Transport, protokol pesan ringan untuk IoT; QoS adalah tingkat jaminan pengiriman pesan. |
-| ESP32-S3 | Mikrokontroler dengan Wi-Fi/Bluetooth yang dipakai sebagai unit kontrol utama. |
-| Decision layer | Lapisan logika yang menggabungkan hasil deteksi dan data sensor untuk menentukan tindakan. |
-| Dosing | Penambahan larutan nutrisi atau pengatur pH dalam takaran terkontrol. |
-| Fail-safe | Kondisi aman bawaan: pompa sirkulasi tetap berjalan dan dosing otomatis berhenti saat koneksi terputus. |
-| RBAC | Role-Based Access Control, pembatasan akses berdasarkan peran pengguna. |
-| TLS | Transport Layer Security, protokol enkripsi komunikasi. |
-| WCAG | Web Content Accessibility Guidelines, pedoman aksesibilitas web. |
+| Istilah          | Definisi                                                                                                                                           |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| NFT              | Nutrient Film Technique, metode hidroponik dengan lapisan tipis larutan nutrisi yang mengalir di sepanjang akar.                                   |
+| SRS              | Software Requirement Specification.                                                                                                                |
+| YOLOv8           | You Only Look Once versi 8, model deteksi objek waktu nyata.                                                                                       |
+| mAP@0,5          | Mean Average Precision pada ambang IoU 0,5, ukuran kualitas deteksi objek.                                                                         |
+| EC / TDS         | Electrical Conductivity / Total Dissolved Solids, ukuran konsentrasi nutrisi terlarut.                                                             |
+| NPK              | Nitrogen, Fosfor, dan Kalium, unsur hara makro utama.                                                                                              |
+| MQTT / QoS       | Message Queuing Telemetry Transport, protokol pesan ringan untuk IoT; QoS adalah tingkat jaminan pengiriman pesan.                                 |
+| ESP32-S3         | Mikrokontroler dengan Wi-Fi/Bluetooth yang dipakai sebagai unit kontrol utama.                                                                     |
+| Decision layer   | Lapisan logika yang menggabungkan hasil deteksi dan data sensor untuk menentukan tindakan.                                                         |
+| Dosing           | Penambahan larutan nutrisi atau pengatur pH dalam takaran terkontrol.                                                                              |
+| Fail-safe        | Kondisi aman bawaan: pompa sirkulasi tetap berjalan dan dosing otomatis berhenti saat koneksi terputus.                                            |
+| RBAC             | Role-Based Access Control, pembatasan akses berdasarkan peran pengguna.                                                                            |
+| TLS              | Transport Layer Security, protokol enkripsi komunikasi.                                                                                            |
+| WCAG             | Web Content Accessibility Guidelines, pedoman aksesibilitas web.                                                                                   |
 | MTBF / RTO / RPO | Mean Time Between Failures; Recovery Time Objective (target waktu pemulihan); Recovery Point Objective (batas kehilangan data dalam satuan waktu). |
-| SUS | System Usability Scale, kuesioner standar untuk mengukur kemudahan penggunaan. |
-| RTM | Requirements Traceability Matrix, matriks yang menghubungkan kebutuhan pengguna, kebutuhan fungsional, komponen, dan test case. |
-| MoSCoW | Skema prioritas: Must, Should, Could, Won't. |
-| CR | Change Request, permintaan perubahan formal terhadap SRS. |
-| SDLC | Software Development Life Cycle; model yang dipakai adalah Iterative and Incremental. |
-| BPMN | Business Process Model and Notation; BPMN 2.0 Kelompok 4 dipakai sebagai pendukung konsep (AS-IS, TO-BE, user persona). |
+| SUS              | System Usability Scale, kuesioner standar untuk mengukur kemudahan penggunaan.                                                                     |
+| RTM              | Requirements Traceability Matrix, matriks yang menghubungkan kebutuhan pengguna, kebutuhan fungsional, komponen, dan test case.                    |
+| MoSCoW           | Skema prioritas: Must, Should, Could, Won't.                                                                                                       |
+| CR               | Change Request, permintaan perubahan formal terhadap SRS.                                                                                          |
+| SDLC             | Software Development Life Cycle; model yang dipakai adalah Iterative and Incremental.                                                              |
+| BPMN             | Business Process Model and Notation; BPMN 2.0 Kelompok 4 dipakai sebagai pendukung konsep (AS-IS, TO-BE, user persona).                            |
 
 ---
 
 ## Referensi
 
-- Sommerville, I. (2016). *Software Engineering* (10th ed.). Pearson Education.
-- Pressman, R. S., & Maxim, B. R. (2020). *Software Engineering: A Practitioner's Approach* (9th ed.). McGraw-Hill Education.
-- Wiegers, K., & Beatty, J. (2013). *Software Requirements* (3rd ed.). Microsoft Press.
-- IEEE Computer Society. (1998). *IEEE Std 830-1998: IEEE Recommended Practice for Software Requirements Specifications*.
-- ISO/IEC/IEEE. (2018). *ISO/IEC/IEEE 29148:2018 Systems and software engineering: Life cycle processes: Requirements engineering*.
-- Team Asana. (2026). *How to write a software requirement document (with template)*. https://asana.com/resources/software-requirement-document-template
-- Boehm, B., & Basili, V. R. (2001). Software defect reduction top 10 list. *Computer, 34*(1), 135-137.
-- Republik Indonesia. (2022). *Undang-Undang No. 27 Tahun 2022 tentang Pelindungan Data Pribadi*.
+- Sommerville, I. (2016). _Software Engineering_ (10th ed.). Pearson Education.
+- Pressman, R. S., & Maxim, B. R. (2020). _Software Engineering: A Practitioner's Approach_ (9th ed.). McGraw-Hill Education.
+- Wiegers, K., & Beatty, J. (2013). _Software Requirements_ (3rd ed.). Microsoft Press.
+- IEEE Computer Society. (1998). _IEEE Std 830-1998: IEEE Recommended Practice for Software Requirements Specifications_.
+- ISO/IEC/IEEE. (2018). _ISO/IEC/IEEE 29148:2018 Systems and software engineering: Life cycle processes: Requirements engineering_.
+- Team Asana. (2026). _How to write a software requirement document (with template)_. https://asana.com/resources/software-requirement-document-template
+- Boehm, B., & Basili, V. R. (2001). Software defect reduction top 10 list. _Computer, 34_(1), 135-137.
+- Republik Indonesia. (2022). _Undang-Undang No. 27 Tahun 2022 tentang Pelindungan Data Pribadi_.
 - BPMN 2.0 Kelompok 4 (Lucidspark): AS-IS, TO-BE, dan User Persona.
 - Use Case Specification GrowSense v1.2 (template Cockburn).
 
@@ -616,41 +616,41 @@ Matriks menghubungkan kebutuhan pengguna (User Need) ke kebutuhan fungsional, us
 
 ### A.1 Kebutuhan pengguna
 
-| User Need ID | Kebutuhan |
-| --- | --- |
-| UN-01 | Memantau kondisi larutan dan lingkungan tanpa harus hadir di lokasi. |
-| UN-02 | Mengetahui kesehatan daun dan mendeteksi penyakit/defisiensi sedini mungkin. |
-| UN-03 | Nutrisi terjaga otomatis dengan intervensi manusia sesedikit mungkin. |
-| UN-04 | Mencegah penyebaran penyakit/hama. |
-| UN-05 | Memegang kendali penuh atas sistem (mode dan kontrol manual) dengan akses aman. |
-| UN-06 | Sistem tetap hidup saat listrik padam. |
-| UN-07 | Keputusan hanya berdasarkan data sensor yang tepercaya. |
-| UN-08 | Menyimpan riwayat untuk evaluasi dan memperbaiki model. |
+| User Need ID | Kebutuhan                                                                       |
+| ------------ | ------------------------------------------------------------------------------- |
+| UN-01        | Memantau kondisi larutan dan lingkungan tanpa harus hadir di lokasi.            |
+| UN-02        | Mengetahui kesehatan daun dan mendeteksi penyakit/defisiensi sedini mungkin.    |
+| UN-03        | Nutrisi terjaga otomatis dengan intervensi manusia sesedikit mungkin.           |
+| UN-04        | Mencegah penyebaran penyakit/hama.                                              |
+| UN-05        | Memegang kendali penuh atas sistem (mode dan kontrol manual) dengan akses aman. |
+| UN-06        | Sistem tetap hidup saat listrik padam.                                          |
+| UN-07        | Keputusan hanya berdasarkan data sensor yang tepercaya.                         |
+| UN-08        | Menyimpan riwayat untuk evaluasi dan memperbaiki model.                         |
 
 ### A.2 Matriks ketertelusuran
 
-| User Need | FR | Fitur | Use case | Komponen | Test Case ID | Status |
-| --- | --- | --- | --- | --- | --- | --- |
-| UN-01 | FR-01 | Pembacaan sensor | UC-01 | Firmware ESP32-S3, sensor, broker MQTT | TC-FR01-01, TC-FR01-02 | Planned |
-| UN-01 | FR-02 | Penyimpanan data | UC-01 | Ingest service, PostgreSQL | TC-FR02-01, TC-FR02-02 | Planned |
-| UN-02 | FR-03 | Pengambilan gambar daun | UC-02 | Kamera, unit inferensi | TC-FR03-01, TC-FR03-02 | Planned |
-| UN-02 | FR-04 | Deteksi 12 kelas | UC-02 | Unit inferensi (YOLOv8) | TC-FR04-01, TC-FR04-02 | Planned |
-| UN-02 | FR-05 | Distingsi patologi vs defisiensi | UC-02 | Decision layer | TC-FR05-01, TC-FR05-02 | Planned |
-| UN-03 | FR-06 | Dosing nutrisi adaptif | UC-02 | Decision layer, firmware (pompa dosing) | TC-FR06-01, TC-FR06-02 | Planned |
-| UN-04 | FR-07 | Penguncian dosing | UC-02 | Decision layer, notification service | TC-FR07-01, TC-FR07-02 | Planned |
-| UN-03 | FR-08 | Mempertahankan setpoint | UC-02 | Decision layer | TC-FR08-01, TC-FR08-02 | Planned |
-| UN-03 | FR-09 | Setpoint per fase | Pendukung | Web dashboard, PostgreSQL | TC-FR09-01, TC-FR09-02 | Planned |
-| UN-03, UN-05 | FR-10 | Mode operasi | UC-02 | Web dashboard, decision layer | TC-FR10-01, TC-FR10-02 | Planned |
-| UN-05 | FR-11 | Kontrol aktuator manual | Pendukung | Web dashboard, broker MQTT, firmware | TC-FR11-01, TC-FR11-02 | Planned |
-| UN-01 | FR-12 | Dashboard monitoring | UC-01 | Web dashboard, PostgreSQL | TC-FR12-01, TC-FR12-02 | Planned |
-| UN-02 | FR-13 | Notifikasi | UC-02, UC-03 | Notification service | TC-FR13-01, TC-FR13-02 | Planned |
-| UN-08 | FR-14 | Riwayat data dan gambar | UC-01 (sebagian) | Web dashboard, PostgreSQL, penyimpanan gambar | TC-FR14-01, TC-FR14-02 | Planned |
-| UN-06 | FR-15 | Manajemen daya cadangan | UC-03 | Power manager, firmware | TC-FR15-01, TC-FR15-02 | Planned |
-| UN-07 | FR-16 | Penanganan sensor error | UC-01, UC-02 | Firmware, decision layer | TC-FR16-01, TC-FR16-02 | Planned |
-| UN-05 | FR-17 | Autentikasi dan otorisasi | UC-01 | Modul autentikasi (Next.js) | TC-FR17-01, TC-FR17-02 | Planned |
-| UN-08 | FR-18 | Dataset pelatihan ulang | Pendukung | Web dashboard, penyimpanan gambar | TC-FR18-01 | Planned |
-| UN-03 | FR-19 | Fase otomatis | Pendukung | Decision layer | TC-FR19-01 | Planned |
-| UN-08 | FR-20 | Akses data terbuka | Pendukung | API ekspor data | TC-FR20-01 | Planned |
+| User Need    | FR    | Fitur                            | Use case         | Komponen                                      | Test Case ID           | Status  |
+| ------------ | ----- | -------------------------------- | ---------------- | --------------------------------------------- | ---------------------- | ------- |
+| UN-01        | FR-01 | Pembacaan sensor                 | UC-01            | Firmware ESP32-S3, sensor, broker MQTT        | TC-FR01-01, TC-FR01-02 | Planned |
+| UN-01        | FR-02 | Penyimpanan data                 | UC-01            | Ingest service, PostgreSQL                    | TC-FR02-01, TC-FR02-02 | Planned |
+| UN-02        | FR-03 | Pengambilan gambar daun          | UC-02            | Kamera, unit inferensi                        | TC-FR03-01, TC-FR03-02 | Planned |
+| UN-02        | FR-04 | Deteksi 12 kelas                 | UC-02            | Unit inferensi (YOLOv8)                       | TC-FR04-01, TC-FR04-02 | Planned |
+| UN-02        | FR-05 | Distingsi patologi vs defisiensi | UC-02            | Decision layer                                | TC-FR05-01, TC-FR05-02 | Planned |
+| UN-03        | FR-06 | Dosing nutrisi adaptif           | UC-02            | Decision layer, firmware (pompa dosing)       | TC-FR06-01, TC-FR06-02 | Planned |
+| UN-04        | FR-07 | Penguncian dosing                | UC-02            | Decision layer, notification service          | TC-FR07-01, TC-FR07-02 | Planned |
+| UN-03        | FR-08 | Mempertahankan setpoint          | UC-02            | Decision layer                                | TC-FR08-01, TC-FR08-02 | Planned |
+| UN-03        | FR-09 | Setpoint per fase                | Pendukung        | Web dashboard, PostgreSQL                     | TC-FR09-01, TC-FR09-02 | Planned |
+| UN-03, UN-05 | FR-10 | Mode operasi                     | UC-02            | Web dashboard, decision layer                 | TC-FR10-01, TC-FR10-02 | Planned |
+| UN-05        | FR-11 | Kontrol aktuator manual          | Pendukung        | Web dashboard, broker MQTT, firmware          | TC-FR11-01, TC-FR11-02 | Planned |
+| UN-01        | FR-12 | Dashboard monitoring             | UC-01            | Web dashboard, PostgreSQL                     | TC-FR12-01, TC-FR12-02 | Planned |
+| UN-02        | FR-13 | Notifikasi                       | UC-02, UC-03     | Notification service                          | TC-FR13-01, TC-FR13-02 | Planned |
+| UN-08        | FR-14 | Riwayat data dan gambar          | UC-01 (sebagian) | Web dashboard, PostgreSQL, penyimpanan gambar | TC-FR14-01, TC-FR14-02 | Planned |
+| UN-06        | FR-15 | Manajemen daya cadangan          | UC-03            | Power manager, firmware                       | TC-FR15-01, TC-FR15-02 | Planned |
+| UN-07        | FR-16 | Penanganan sensor error          | UC-01, UC-02     | Firmware, decision layer                      | TC-FR16-01, TC-FR16-02 | Planned |
+| UN-05        | FR-17 | Autentikasi dan otorisasi        | UC-01            | Modul autentikasi (Next.js)                   | TC-FR17-01, TC-FR17-02 | Planned |
+| UN-08        | FR-18 | Dataset pelatihan ulang          | Pendukung        | Web dashboard, penyimpanan gambar             | TC-FR18-01             | Planned |
+| UN-03        | FR-19 | Fase otomatis                    | Pendukung        | Decision layer                                | TC-FR19-01             | Planned |
+| UN-08        | FR-20 | Akses data terbuka               | Pendukung        | API ekspor data                               | TC-FR20-01             | Planned |
 
 Status: Planned = test case direncanakan, belum dijalankan. Test case dirinci pada dokumen pengujian berdasarkan Acceptance Criteria tiap FR dan cara verifikasi tiap NFR.
 
@@ -660,15 +660,15 @@ Status: Planned = test case direncanakan, belum dijalankan. Test case dirinci pa
 
 Perubahan pada SRS ini tidak dilakukan secara informal. Setiap usulan perubahan mengisi formulir Change Request (CR) berikut, dinilai dampaknya, dan disetujui sebelum SRS diperbarui.
 
-| Kolom CR | Isi |
-| --- | --- |
-| CR ID dan tanggal | Nomor unik (CR-001, dst.) dan tanggal pengajuan. |
-| Pengusul | Nama dan peran. |
-| Deskripsi dan alasan | Perubahan yang diminta dan alasannya. |
-| Kebutuhan terdampak | ID FR/NFR, use case, dan test case yang berubah. |
-| Analisis dampak | Estimasi dampak pada biaya komponen, waktu, dan sumber daya. |
-| Keputusan | Disetujui, Ditolak, atau Ditunda, beserta penyetuju (dosen pengampu/pemilik). |
-| Versi SRS | Nomor versi hasil perubahan dan entri pada Revision history. |
+| Kolom CR             | Isi                                                                           |
+| -------------------- | ----------------------------------------------------------------------------- |
+| CR ID dan tanggal    | Nomor unik (CR-001, dst.) dan tanggal pengajuan.                              |
+| Pengusul             | Nama dan peran.                                                               |
+| Deskripsi dan alasan | Perubahan yang diminta dan alasannya.                                         |
+| Kebutuhan terdampak  | ID FR/NFR, use case, dan test case yang berubah.                              |
+| Analisis dampak      | Estimasi dampak pada biaya komponen, waktu, dan sumber daya.                  |
+| Keputusan            | Disetujui, Ditolak, atau Ditunda, beserta penyetuju (dosen pengampu/pemilik). |
+| Versi SRS            | Nomor versi hasil perubahan dan entri pada Revision history.                  |
 
 Aturan versi: penyesuaian nilai atau redaksi menaikkan versi minor (1.1 menjadi 1.2); penambahan atau penghapusan kebutuhan berprioritas Must menaikkan versi mayor (menjadi 2.0).
 
@@ -676,20 +676,20 @@ Aturan versi: penyesuaian nilai atau redaksi menaikkan versi minor (1.1 menjadi 
 
 ## Lampiran C Asumsi dan nilai usulan yang perlu divalidasi
 
-| Butir | Nilai usulan | Cara validasi |
-| --- | --- | --- |
-| Interval sensor | 1 menit: pH, EC, suhu air, level air; 10 menit: suhu udara, kelembapan, cahaya | Uji lapangan dan kebutuhan penulis |
-| Interval gambar | 30 menit (5 hingga 120 menit) | Uji beban penyimpanan dan kecepatan perubahan kondisi daun |
-| Ambang keyakinan deteksi | 0,5 | Evaluasi kurva precision-recall model |
-| Aturan DEFISIENSI_TIDAK_TERKONFIRMASI (FR-05) | Tanpa dosing otomatis bila EC dan pH normal | Konfirmasi penulis dan kelompok |
-| Batas aman setpoint | pH 4,5 hingga 8,0; EC 0,5 hingga 4,0 mS/cm | Referensi budidaya tanaman yang dipakai |
-| Aturan dosing | Jeda 30 menit; berhenti setelah 3 siklus tanpa perbaikan | Uji meja dan kalibrasi pompa |
-| Target mutu model | mAP@0,5 minimal 0,90; ambang retraining 0,85 | Evaluasi model pada data uji |
-| Waktu inferensi Raspberry Pi 5 | Maksimal 500 ms per bingkai | Pengukuran saat perangkat tersedia |
-| Ketersediaan, RTO, RPO | 99% per bulan; RTO 4 jam; RPO 24 jam | Tinjauan dengan dosen pengampu |
-| Pengguna bersamaan, retensi data | 5 pengguna; sensor 12 bulan; gambar tanpa label 90 hari | Tinjauan kebutuhan penulis |
-| SUS dan onboarding | SUS 75; 15 menit | Uji penggunaan dengan responden |
-| Beban non-prioritas saat daya cadangan | Ditangguhkan saat baterai di bawah 30% | Uji pemadaman dan desain kelistrikan |
-| Pembanding intervensi manusia | Sistem yang sudah ada pada BPMN AS-IS (deteksi sehat atau rusak, dosing otomatis, daya cadangan baterai atau aki, penanganan manual) | Dicocokkan dengan BPMN AS-IS dan dicatat selama uji lapangan |
-| Faktor konversi TDS ke EC | 0,5 (EC mS/cm = TDS ppm x 0,5 / 1000) | Kalibrasi dengan larutan standar EC dan pencocokan dengan datasheet sensor |
-| Peningkatan sensor EC | Sensor target mampu membaca 0 sampai 4,0 mS/cm; prototipe SEN-0171 sampai 2,0 mS/cm | Uji kalibrasi pada rentang penuh saat sensor target tersedia |
+| Butir                                         | Nilai usulan                                                                                                                         | Cara validasi                                                              |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------- |
+| Interval sensor                               | 1 menit: pH, EC, suhu air, level air; 10 menit: suhu udara, kelembapan, cahaya                                                       | Uji lapangan dan kebutuhan penulis                                         |
+| Interval gambar                               | 30 menit (5 hingga 120 menit)                                                                                                        | Uji beban penyimpanan dan kecepatan perubahan kondisi daun                 |
+| Ambang keyakinan deteksi                      | 0,5                                                                                                                                  | Evaluasi kurva precision-recall model                                      |
+| Aturan DEFISIENSI_TIDAK_TERKONFIRMASI (FR-05) | Tanpa dosing otomatis bila EC dan pH normal                                                                                          | Konfirmasi penulis dan kelompok                                            |
+| Batas aman setpoint                           | pH 4,5 hingga 8,0; EC 0,5 hingga 4,0 mS/cm                                                                                           | Referensi budidaya tanaman yang dipakai                                    |
+| Aturan dosing                                 | Jeda 30 menit; berhenti setelah 3 siklus tanpa perbaikan                                                                             | Uji meja dan kalibrasi pompa                                               |
+| Target mutu model                             | mAP@0,5 minimal 0,90; ambang retraining 0,85                                                                                         | Evaluasi model pada data uji                                               |
+| Waktu inferensi Raspberry Pi 5                | Maksimal 500 ms per bingkai                                                                                                          | Pengukuran saat perangkat tersedia                                         |
+| Ketersediaan, RTO, RPO                        | 99% per bulan; RTO 4 jam; RPO 24 jam                                                                                                 | Tinjauan dengan dosen pengampu                                             |
+| Pengguna bersamaan, retensi data              | 5 pengguna; sensor 12 bulan; gambar tanpa label 90 hari                                                                              | Tinjauan kebutuhan penulis                                                 |
+| SUS dan onboarding                            | SUS 75; 15 menit                                                                                                                     | Uji penggunaan dengan responden                                            |
+| Beban non-prioritas saat daya cadangan        | Ditangguhkan saat baterai di bawah 30%                                                                                               | Uji pemadaman dan desain kelistrikan                                       |
+| Pembanding intervensi manusia                 | Sistem yang sudah ada pada BPMN AS-IS (deteksi sehat atau rusak, dosing otomatis, daya cadangan baterai atau aki, penanganan manual) | Dicocokkan dengan BPMN AS-IS dan dicatat selama uji lapangan               |
+| Faktor konversi TDS ke EC                     | 0,5 (EC mS/cm = TDS ppm x 0,5 / 1000)                                                                                                | Kalibrasi dengan larutan standar EC dan pencocokan dengan datasheet sensor |
+| Peningkatan sensor EC                         | Sensor target mampu membaca 0 sampai 4,0 mS/cm; prototipe SEN-0171 sampai 2,0 mS/cm                                                  | Uji kalibrasi pada rentang penuh saat sensor target tersedia               |

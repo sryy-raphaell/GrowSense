@@ -4,7 +4,7 @@
 
 Sistem hidroponik Nutrient Film Technique (NFT) yang dirancang berjalan mandiri: memantau larutan nutrisi dan lingkungan, menilai kesehatan daun dengan YOLOv8, mengambil atau menyarankan tindakan korektif, dan tetap menyala saat listrik padam.
 
-Repositori ini memuat hasil analisis dan perancangan untuk Tugas Kelompok Evaluasi Tengah Semester, mata kuliah INF.62.0025 Analisis dan Desain Perangkat Lunak.
+Repositori ini memuat hasil analisis dan perancangan untuk Tugas Kelompok Evaluasi Tengah Semester, serta rancangan lanjutan dan prototipe use case UC-01 setelah UTS, mata kuliah INF.62.0025 Analisis dan Desain Perangkat Lunak.
 
 ---
 
@@ -75,27 +75,71 @@ Panel surya + baterai + pengatur daya --> beban prioritas (pompa, grow light, ES
 
 ```text
 GrowSense/
-|-- Diagram/
-|   |-- BPMN_AsIs.png
-|   |-- BPMN_ToBe.png
-|   |-- UserPersona.png
-|   |-- UML_UseCase.png
-|   |-- UML_Activity.png
-|   `-- UML_Class.png
+|-- Diagram/                 diagram UTS dan setelah UTS (PNG dan SVG), lihat Diagram/INDEKS.md
+|   |-- BPMN_AsIs.png, BPMN_ToBe.png, UserPersona.png
+|   |-- UML_UseCase.png, UML_Activity.png, UML_Class.png
+|   |-- C4_1_System_Context, C4_2_Container, C4_3_Component_Backend
+|   |-- Arsitektur_Event_Driven.png, Arsitektur_Pipes_and_Filters.png
+|   |-- ERD_0_Gambaran_Umum, ERD_1 sampai ERD_5
+|   `-- Sequence_*.png        (diekspor dari Lucidchart)
 |-- Dokumen/
 |   |-- SRS.md
 |   |-- Use_Case_Specification.md
-|   `-- RTM.md
+|   |-- RTM.md
+|   |-- C4.dsl
+|   |-- Arsitektur/           laporan gaya dan pola arsitektur, ADR (PDF)
+|   |-- Laporan/              laporan UTS dalam Markdown
+|   `-- Laporan_Final.pdf     salinan PDF laporan final (UTS dan setelah UTS)
+|-- prototipe/               kode sumber dan dokumen prototipe UC-01
 `-- README.md
 ```
 
 ## Dokumen
 
-| Dokumen                                                     | Isi                                                                                          |
-| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| [SRS](Dokumen/SRS.md)                                       | 20 kebutuhan fungsional, kebutuhan nonfungsional terukur, antarmuka, dan Lampiran A sampai C |
-| [Use Case Specification](Dokumen/Use_Case_Specification.md) | Tiga use case utama dengan template Cockburn                                                 |
-| [RTM](Dokumen/RTM.md)                                       | Matriks ketertelusuran kebutuhan ke use case dan konsep domain                               |
+| Dokumen                                                                                       | Isi                                                                                               |
+| --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| [SRS](Dokumen/SRS.md)                                                                         | 20 kebutuhan fungsional, kebutuhan nonfungsional terukur, antarmuka, dan Lampiran A sampai C      |
+| [Use Case Specification](Dokumen/Use_Case_Specification.md)                                   | Tiga use case utama dengan template Cockburn                                                      |
+| [RTM](Dokumen/RTM.md)                                                                         | Ketertelusuran kebutuhan ke use case, konsep domain, rancangan lanjutan, dan prototipe (bagian 8) |
+| [Laporan gaya dan pola arsitektur](Dokumen/Arsitektur/Laporan_Architecture_Style_Pattern.pdf) | Event-Driven dan Pipes and Filters, drivers, perbandingan kandidat, trade-off                     |
+| [ADR](Dokumen/Arsitektur/ADR.pdf)                                                             | Empat Architecture Decision Record (format MADR)                                                  |
+| [Bukti pemeriksaan prototipe](prototipe/docs/BUKTI_PEMERIKSAAN.md)                            | Skenario uji, hasil teramati, dan pemeriksaan yang belum dijalankan                               |
+
+## Rancangan setelah UTS
+
+| Artefak                             | Berkas                        | Versi Lucidchart (lihat)                                                                                                                                                           |
+| ----------------------------------- | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| C4 level 1, 2, 3                    | `Diagram/C4_*`                | [buka](https://lucid.app/lucidchart/b0e33745-ed1d-45d9-8be4-70cce51dd4e9/edit?viewport_loc=-1936%2C-820%2C5868%2C3836%2C0_0&invitationId=inv_a8aeec32-61da-4a2a-8ba9-2bf3d298e171) |
+| Gaya dan pola arsitektur            | `Diagram/Arsitektur_*`        | [buka](https://lucid.app/lucidchart/b0e33745-ed1d-45d9-8be4-70cce51dd4e9/edit?viewport_loc=-1936%2C-820%2C5868%2C3836%2C0_0&invitationId=inv_a8aeec32-61da-4a2a-8ba9-2bf3d298e171) |
+| Sequence Diagram UC-01              | `Diagram/Sequence_UC01.png`   | [buka](https://lucid.app/lucidchart/b0e33745-ed1d-45d9-8be4-70cce51dd4e9/edit?viewport_loc=-1936%2C-820%2C5868%2C3836%2C0_0&invitationId=inv_a8aeec32-61da-4a2a-8ba9-2bf3d298e171) |
+| Sequence Diagram UC-02 (dua bagian) | `Diagram/Sequence_UC02_*.png` | [buka](https://lucid.app/lucidchart/b0e33745-ed1d-45d9-8be4-70cce51dd4e9/edit?viewport_loc=-1936%2C-820%2C5868%2C3836%2C0_0&invitationId=inv_a8aeec32-61da-4a2a-8ba9-2bf3d298e171) |
+| Sequence Diagram UC-03              | `Diagram/Sequence_UC03.png`   | [buka](https://lucid.app/lucidchart/b0e33745-ed1d-45d9-8be4-70cce51dd4e9/edit?viewport_loc=-1936%2C-820%2C5868%2C3836%2C0_0&invitationId=inv_a8aeec32-61da-4a2a-8ba9-2bf3d298e171) |
+| ERD                                 | `Diagram/ERD_*`               | [buka](https://lucid.app/lucidchart/b0e33745-ed1d-45d9-8be4-70cce51dd4e9/edit?viewport_loc=-1936%2C-820%2C5868%2C3836%2C0_0&invitationId=inv_a8aeec32-61da-4a2a-8ba9-2bf3d298e171) |
+| Wireframe dan wireflow UC-01        | (Lucidchart)                  | [buka](https://lucid.app/lucidchart/b0e33745-ed1d-45d9-8be4-70cce51dd4e9/edit?viewport_loc=-1936%2C-820%2C5868%2C3836%2C0_0&invitationId=inv_a8aeec32-61da-4a2a-8ba9-2bf3d298e171) |
+
+## Prototipe UC-01
+
+Prototipe web untuk **UC-01 Memantau Kondisi Larutan dan Lingkungan Tanaman** ada di folder [`prototipe/`](prototipe/)
+(Next.js, Prisma, PostgreSQL). Prototipe dijalankan secara lokal dan tidak memiliki tautan demo daring. Telemetri dari ESP32-S3 dan broker MQTT
+disimulasikan oleh simulator yang mengirim pesan lewat HTTP. Rincian lengkap, termasuk bagian yang disimulasikan dan asumsi, ada di
+[`prototipe/README.md`](prototipe/README.md).
+
+Prasyarat: Node.js 20.9 atau lebih baru dan Docker.
+
+```bash
+cd prototipe
+cp .env.example .env                 # isi TELEMETRY_TOKEN dengan teks bebas
+docker compose up -d                 # PostgreSQL; bila port 5432 terpakai, ubah menjadi 5433 di docker-compose.yml dan DATABASE_URL
+npm install
+docker compose exec -T db psql -U growsense -d growsense < db/schema.sql   # membuat tabel
+npm run db:seed                      # data uji
+npm run dev                          # buka http://localhost:3000
+```
+
+Akun uji (khusus demo): `owner@contoh.id` dan `viewer@contoh.id`, kata sandi `Growsense#2026`.
+Simulator (terminal lain): `npm run simulator -- --mode normal --interval 5`; mode `error`, `stale`, dan `offline` menunjukkan kondisi alternatif.
+
+Skenario demo, pengujian, dan bukti pemeriksaan: lihat `prototipe/README.md` dan `prototipe/docs/`.
 
 ## Pendekatan Pengembangan
 
@@ -103,4 +147,4 @@ SDLC **Iterative and Incremental** dalam empat iterasi: (1) fondasi pemantauan, 
 
 ## Status
 
-Tahap analisis dan perancangan (Evaluasi Tengah Semester). SRS versi 1.3 dan Use Case Specification versi 1.2.
+Perancangan lanjutan dan prototipe UC-01 (setelah UTS). SRS versi 1.3, Use Case Specification versi 1.2, dan RTM draf 1.1. UC-02 dan UC-03 berada pada tahap rancangan.
